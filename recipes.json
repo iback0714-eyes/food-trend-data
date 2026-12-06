@@ -1,25 +1,65 @@
 {
-  "updatedAt": "2026-12-06 (월·수·금 15:00 KST 자동수집)",
+  "updatedAt": "2026-12-06 (월·수·금 15:00 KST 업데이트)",
   "items": [
     {
-      "id": "auto_recipes_2026-12-06_1",
-      "title": "오늘뭐먹지? (@omuk.official)",
-      "subtitle": "Instagram · 12/06 반응 요약",
-      "category": "SNS/레딧/유튜브",
-      "cookTime": "최근 7일",
-      "difficulty": "반응 상위",
-      "regionOrTag": "최근 7일 반응",
+      "id": "food_recipes_2026-12-06_1",
+      "title": "Asian-inspired recipes capture the nation’s appetite as itsu’s viral recipes rack up millions of views",
+      "subtitle": "Retail Times · 12/04",
+      "category": "글로벌 인기 레시피",
+      "cookTime": "레시피·메뉴",
+      "difficulty": "핵심 정리",
+      "regionOrTag": "해외 화제 레시피",
       "imageUrl": "",
-      "summary": "최근 7일간 'SNS/레딧/유튜브' 채널(Instagram)에서 주목받은 '오늘뭐먹지? (@omuk.official)' 반응 사례입니다. 지역·메뉴 특성과 화제 포인트를 중심으로 요약했으며, 출처 링크에서 원문과 상세 내용을 확인할 수 있습니다.",
+      "summary": "'Asian-inspired recipes capture the nation’s appetite as itsu’s viral recipes rack up millions of views' 레시피 핵심 정리입니다. 주재료 손질과 양념 비율, 불 조절 포인트를 확인해 집밥이나 홈술 안주로 바로 활용할 수 있습니다.",
       "ingredients": [
-        "레시피 노트 1: '오늘뭐먹지? (@omuk.official)'의 핵심 재료·대표 요리·지역/매장 포인트를 먼저 확인합니다.",
-        "레시피 노트 2: 맛의 균형(감칠맛·향신료/양념·식감·페어링)을 맞추고 출처 원문으로 세부 정보를 확인합니다."
+        "핵심 레시피 포인트 1: 주재료와 기본 양념(간장·마늘·설탕/감칠맛 베이스) 비율을 먼저 계량해 준비합니다.",
+        "핵심 레시피 포인트 2: 센 불에서 향을 낸 뒤 재료가 눅눅해지지 않게 볶거나 끓여 식감을 살립니다."
       ],
       "steps": [
-        "출처 링크를 열어 최근 7일 반응 원문과 상세 레시피·위치·후기를 확인합니다.",
-        "저장(북마크) 및 체크리스트 기능을 활용해 나만의 레시피·방문 노트로 기록합니다."
+        "아래 '출처 원문 보기'에서 정확한 재료 계량과 단계별 조리법을 확인합니다.",
+        "필요한 재료는 위 체크박스로 체크하면서 장보기·조리 리스트로 활용하세요."
       ],
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE13dDd2Mi1JR0ZUaWZFYnJSOWxJY3k4aTFGamJCd1ZNNEF0OHJaQkNKYWZYQld4QWtUdHpyajBGZEhPWURJaEFVTjBlcWRVZEI2WHc?oc=5"
+      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOTWx1YlE0S0RST0diTzJVLWxqeWYxdVJLNk9jUmFmbnBPcGpieWZKSXQ3bVduUVVGYTgtMDhNQnM1N3RjZFU2Z3kzUEd3Yl9kajRKeERtbk0yckprNlNNZVZJZ2ZMZkVUUm1pTVJFRldXcjE0TEFGb21tcVZOaXRRT3JvNlIzZ0tmZTk1TExPU1hJN09hMEJydDN3TWdoZWxya1pyRzIwNUlraWZTMWRuZ19jd3FldGwwS0tVRG8yVlpqTmx0UGc?oc=5"
+    },
+    {
+      "id": "food_recipes_2026-12-06_2",
+      "title": "Nicole McLaughlin Tried 8 of the Year’s Most Viral Recipes—One Earned a Spot on Her Christmas Menu",
+      "subtitle": "Allrecipes · 11/27",
+      "category": "글로벌 인기 레시피",
+      "cookTime": "레시피·메뉴",
+      "difficulty": "핵심 정리",
+      "regionOrTag": "해외 화제 레시피",
+      "imageUrl": "",
+      "summary": "'Nicole McLaughlin Tried 8 of the Year’s Most Viral Recipes—One Earned a Spot on Her Christmas Menu' 레시피 핵심 정리입니다. 주재료 손질과 양념 비율, 불 조절 포인트를 확인해 집밥이나 홈술 안주로 바로 활용할 수 있습니다.",
+      "ingredients": [
+        "핵심 레시피 포인트 1: 주재료와 기본 양념(간장·마늘·설탕/감칠맛 베이스) 비율을 먼저 계량해 준비합니다.",
+        "핵심 레시피 포인트 2: 센 불에서 향을 낸 뒤 재료가 눅눅해지지 않게 볶거나 끓여 식감을 살립니다."
+      ],
+      "steps": [
+        "아래 '출처 원문 보기'에서 정확한 재료 계량과 단계별 조리법을 확인합니다.",
+        "필요한 재료는 위 체크박스로 체크하면서 장보기·조리 리스트로 활용하세요."
+      ],
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMzBFbkwtX1dfdmY0WVFWdENBenBGSjdBSDlFNzRGNjVveGp1MkdMdW9nWHZZaXlMQ0V2NjZFNUVidWc2YzVfOTd3RXJSVUVNVDBVZ2pRV2NYbXljVGFhZnVhUGJKM1RGQTViTUQzX3YzSF9EeERrS0JQWlNUbkdBRQ?oc=5"
+    },
+    {
+      "id": "food_recipes_2026-12-06_3",
+      "title": "Chocolate strawberry turkeys: Viral recipe",
+      "subtitle": "FOX 7 Austin · 11/26",
+      "category": "글로벌 인기 레시피",
+      "cookTime": "레시피·메뉴",
+      "difficulty": "핵심 정리",
+      "regionOrTag": "해외 화제 레시피",
+      "imageUrl": "",
+      "summary": "'Chocolate strawberry turkeys: Viral recipe' 레시피 핵심 정리입니다. 주재료 손질과 양념 비율, 불 조절 포인트를 확인해 집밥이나 홈술 안주로 바로 활용할 수 있습니다.",
+      "ingredients": [
+        "핵심 레시피 포인트 1: 주재료와 기본 양념(간장·마늘·설탕/감칠맛 베이스) 비율을 먼저 계량해 준비합니다.",
+        "핵심 레시피 포인트 2: 센 불에서 향을 낸 뒤 재료가 눅눅해지지 않게 볶거나 끓여 식감을 살립니다."
+      ],
+      "steps": [
+        "아래 '출처 원문 보기'에서 정확한 재료 계량과 단계별 조리법을 확인합니다.",
+        "필요한 재료는 위 체크박스로 체크하면서 장보기·조리 리스트로 활용하세요."
+      ],
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBGbXNLandQSU03eEZIY0VsSDNoMmZaeDNpb2ZHNXc3aEcwWFlzRnFpVlBJRHpGZ0RaTzJTRG9mSjZVcnNjMENfUlhYSkxYVmtfdWtBVkQxWlh4Zl9GczZWNXpib9IBaEFVX3lxTE90RjNjeUZkWUZQSUVYc2RuVFJNY2NTSVZuTldWXzhwbHBVYXV0MTlQU01MSGlzV0l0NmZhVHJUZkNrQU52Snl1QXI1TmRBcXJLZTk1R0hDcDc3NjVpS0hLelo4OFBsZC11?oc=5"
     },
     {
       "id": "auto_recipes_2026-12-06_2",
