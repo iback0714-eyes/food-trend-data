@@ -1,0 +1,33 @@
+name: Auto Update Food Trends JSON
+
+on:
+  schedule:
+    # 매일 한국시간(KST) 오전 8시 30분 자동 실행 (UTC 23:30)
+    # 주 1회(매주 월요일)만 돌리려면 아래 줄을 '30 23 * * 0' 로 변경
+    - cron: '30 23 * * *'
+  workflow_dispatch: # GitHub 웹에서 수동으로 'Run workflow' 버튼 눌러 즉시 테스트 가능
+
+permissions:
+  contents: write
+
+jobs:
+  update-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run trend collector script
+        run: python scripts/update_food_trends.py
+
+      - name: Commit and push updated JSON files
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add recipes.json korea_trends.json japan_trends.json china_trends.json korea_pubs.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update food trends JSON" && git push)
