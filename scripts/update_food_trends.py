@@ -11,151 +11,180 @@ from datetime import datetime, timedelta, timezone
 KST = timezone(timedelta(hours=9))
 NOW_KST = datetime.now(KST)
 TODAY_STR = NOW_KST.strftime("%Y-%m-%d")
-CUTOFF_DT = NOW_KST - timedelta(days=7)
+CUTOFF_DT = NOW_KST - timedelta(days=14)
+
+# 제목에 최소한 하나 이상 포함되어야 하는 실제 음식/요리/주점 키워드 (방송·잡담·광고 차단용)
+FOOD_MUST_KEYWORDS = [
+    # 한국어 음식·레시피·주점 키워드
+    "레시피", "요리", "만들기", "황금레시피", "반찬", "안주", "국물", "찌개", "볶음", "구이", "찜", "조림", "무침", "튀김", "면", "파스타", "덮밥", "비빔밥", "김밥", "떡볶이", "라멘", "우동", "소바", "초밥", "스시", "돈까스", "카츠", "야키토리", "오코노미야키", "타코야키", "모츠나베", "징기스칸", "카이센동", "디저트", "케이크", "빵", "베이커리", "타르트", "푸딩", "빙수", "아이스크림", "초콜릿", "쿠키", "휘낭시에", "소금빵", "두바이", "말차", "마라", "훠궈", "딤섬", "마파두부", "동파육", "탕수육", "깐풍기", "유린기", "양꼬치", "짬뽕", "짜장", "우육면", "탄탄면", "사천", "광동", "맛집", "신메뉴", "편의점", "신상", "술집", "포차", "이자카야", "와인바", "펍", "호프", "막걸리", "하이볼", "소주", "맥주", "사케", "육회", "전", "보쌈", "족발", "곱창", "막창", "닭발", "오뎅탕", "꼬치", "회", "해산물",
+    # 일본어 음식·레시피 키워드
+    "レシピ", "料理", "作り方", "グルメ", "ラーメン", "うどん", "寿司", "焼肉", "居酒屋", "スイーツ", "パン", "カフェ", "定食", "丼", "鍋", "もつ鍋", "海鮮", "麺", "カレー", "ハンバーグ", "唐揚げ", "餃子", "デザート", "抹茶",
+    # 중국어 음식·요리 키워드
+    "菜", "美食", "食谱", "做法", "川菜", "粤菜", "点心", "烧腊", "火锅", "面", "小吃", "海鲜", "烤肉", "饺子", "甜品", "茶饮",
+    # 영어 음식·레시피 키워드
+    "recipe", "cooking", "dish", "food", "ramen", "sushi", "dim sum", "sichuan", "cantonese", "dessert", "pasta", "noodle", "chicken", "beef", "pork", "seafood", "bakery", "izakaya", "pub", "menu",
+]
+
+# 무조건 제외할 잡음 패턴 (X 답글, 방송 프로그램, 백화점 일반 공지 등)
+NOISE_PATTERNS = [
+    r"^replies by",
+    r"^rt\s",
+    r"テレビ千鳥",
+    r"百貨店",
+    r"주식",
+    r"주가",
+    r"채용",
+    r"공고",
+    r"날씨",
+    r"선거",
+    r"대통령",
+    r"사건",
+    r"사고",
+]
 
 MENU_SOURCES = {
     "recipes.json": {
-        "note_prefix": "레시피 노트",
+        "note_prefix": "핵심 레시피 포인트",
         "queries": [
             {
-                "q": "(site:reddit.com OR site:youtube.com OR site:instagram.com) (recipe OR 레시피) viral OR 인기 when:7d",
+                "q": "\"황금레시피\" OR \"초간단 레시피\" 요리 만들기 when:14d",
                 "hl": "ko",
                 "gl": "KR",
                 "ceid": "KR:ko",
-                "cat": "SNS/레딧/유튜브",
-                "tag": "최근 7일 반응",
+                "cat": "집밥·황금레시피",
+                "tag": "따라하기 좋은 레시피",
             },
             {
-                "q": "viral recipe tiktok instagram youtube cooking when:7d",
+                "q": "\"안주 레시피\" OR \"야식 레시피\" 만들기 요리 when:14d",
+                "hl": "ko",
+                "gl": "KR",
+                "ceid": "KR:ko",
+                "cat": "술안주·야식 레시피",
+                "tag": "홈술·안주 레시피",
+            },
+            {
+                "q": "\"viral recipe\" OR \"easy dinner recipe\" cooking food when:14d",
                 "hl": "en-US",
                 "gl": "US",
                 "ceid": "US:en",
-                "cat": "글로벌 레시피",
-                "tag": "최근 7일 반응",
-            },
-            {
-                "q": "초간단 황금레시피 안주 요리 when:7d",
-                "hl": "ko",
-                "gl": "KR",
-                "ceid": "KR:ko",
-                "cat": "국내 핫레시피",
-                "tag": "최근 7일 반응",
+                "cat": "글로벌 인기 레시피",
+                "tag": "해외 화제 레시피",
             },
         ],
     },
     "korea_trends.json": {
-        "note_prefix": "트렌드 & 레시피 노트",
+        "note_prefix": "K-푸드 트렌드 포인트",
         "queries": [
             {
-                "q": "(site:instagram.com OR site:youtube.com OR x.com) 한국 음식 트렌드 맛집 디저트 when:7d",
+                "q": "\"음식 트렌드\" OR \"디저트 트렌드\" OR \"편의점 신상\" 맛집 메뉴 when:14d",
                 "hl": "ko",
                 "gl": "KR",
                 "ceid": "KR:ko",
-                "cat": "SNS/X/인스타",
-                "tag": "한국 트렌드 7일",
+                "cat": "디저트·편의점 신상",
+                "tag": "국내 최신 유행",
             },
             {
-                "q": "성수 연남 편의점 신상 디저트 맛집 트렌드 when:7d",
+                "q": "성수 연남 한남 요즘 뜨는 맛집 신메뉴 디저트 when:14d",
                 "hl": "ko",
                 "gl": "KR",
                 "ceid": "KR:ko",
-                "cat": "K-푸드/디저트",
-                "tag": "한국 트렌드 7일",
+                "cat": "핫플 미식·신메뉴",
+                "tag": "서울·수도권 트렌드",
             },
             {
-                "q": "한식 트렌드 신메뉴 외식 이슈 when:7d",
+                "q": "한식 트렌드 외식 신메뉴 인기 음식 when:14d",
                 "hl": "ko",
                 "gl": "KR",
                 "ceid": "KR:ko",
-                "cat": "한식/외식",
-                "tag": "한국 트렌드 7일",
+                "cat": "한식·외식 트렌드",
+                "tag": "국내 외식 이슈",
             },
         ],
     },
     "japan_trends.json": {
-        "note_prefix": "로컬 & 레시피 노트",
+        "note_prefix": "일본 미식 포인트",
         "queries": [
             {
-                "q": "일본 음식 트렌드 후쿠오카 홋카이도 교토 나고야 도쿄 오사카 맛집 when:7d",
+                "q": "일본 맛집 추천 메뉴 후쿠오카 홋카이도 교토 오사카 도쿄 라멘 디저트 when:14d",
                 "hl": "ko",
                 "gl": "KR",
                 "ceid": "KR:ko",
-                "cat": "일본 전국 트렌드",
-                "tag": "후쿠오카·홋카이도·교토·전국",
+                "cat": "일본 전역 미식",
+                "tag": "후쿠오카·홋카이도·교토·도쿄",
             },
             {
-                "q": "(site:x.com OR site:youtube.com) (福岡 OR 北海道 OR 京都 OR 名古屋 OR 東京 OR 大阪) グルメ トレンド レシピ when:7d",
+                "q": "(福岡 OR 北海道 OR 京都 OR 名古屋 OR 大阪 OR 東京) (ラーメン OR 寿司 OR スイーツ OR グルメ) 人気 when:14d",
                 "hl": "ja",
                 "gl": "JP",
                 "ceid": "JP:ja",
-                "cat": "일본 현지 X/유튜브",
-                "tag": "일본 각 지역 7일",
+                "cat": "일본 현지 인기 메뉴",
+                "tag": "일본 각 지역 로컬",
             },
             {
-                "q": "japan food trend fukuoka hokkaido kyoto food viral when:7d",
+                "q": "japan food trend ramen sushi dessert fukuoka hokkaido kyoto when:14d",
                 "hl": "en-US",
                 "gl": "US",
                 "ceid": "US:en",
-                "cat": "글로벌/일본 로컬",
-                "tag": "일본 각 지역 7일",
+                "cat": "글로벌 일본 음식",
+                "tag": "일본 미식 트렌드",
             },
         ],
     },
     "china_trends.json": {
-        "note_prefix": "트렌드 & 레시피 노트",
+        "note_prefix": "중식 요리 포인트",
         "queries": [
             {
-                "q": "중국 음식 트렌드 사천요리 광동요리 딤섬 볶음요리 로컬 맛집 when:7d",
+                "q": "(사천요리 OR 광동요리 OR 딤섬 OR 우육면 OR 동파육 OR 탕수육) 맛집 요리 트렌드 when:14d",
                 "hl": "ko",
                 "gl": "KR",
                 "ceid": "KR:ko",
-                "cat": "사천·광동·중식전반",
-                "tag": "중국 중식 트렌드 7일",
+                "cat": "사천·광동·정통중식",
+                "tag": "중식 요리 전반",
             },
             {
-                "q": "(site:weibo.com OR x.com) (川菜 OR 粤菜 OR 点心 OR 烧腊 OR 地方菜 OR 美食) when:7d",
+                "q": "(川菜 OR 粤菜 OR 点心 OR 烧腊 OR 牛肉面 OR 地方美食) 推荐 做法 when:14d",
                 "hl": "zh-CN",
                 "gl": "CN",
                 "ceid": "CN:zh-Hans",
-                "cat": "웨이보/X/지역중식",
-                "tag": "사천·광동·현지 7일",
+                "cat": "중국 현지 지역요리",
+                "tag": "사천·광동·로컬 미식",
             },
             {
-                "q": "sichuan cantonese dim sum chinese food trend recipe when:7d",
+                "q": "(sichuan food OR cantonese food OR dim sum OR chinese dish) recipe trend when:14d",
                 "hl": "en-US",
                 "gl": "US",
                 "ceid": "US:en",
-                "cat": "글로벌/사천·광동",
-                "tag": "중국 중식 트렌드 7일",
+                "cat": "글로벌 중식 요리",
+                "tag": "중식 미식 트렌드",
             },
         ],
     },
     "korea_pubs.json": {
-        "note_prefix": "주점 & 페어링 노트",
+        "note_prefix": "술집·안주 포인트",
         "queries": [
             {
-                "q": "전국 술집 핫플 포차 이자카야 와인바 대구 대전 광주 제주 강릉 when:7d",
+                "q": "(술집 OR 포차 OR 이자카야 OR 와인바) 안주 맛집 추천 서울 부산 대구 대전 광주 제주 when:14d",
                 "hl": "ko",
                 "gl": "KR",
                 "ceid": "KR:ko",
-                "cat": "전국 핫플 술집",
-                "tag": "전국 각 지역 7일",
+                "cat": "전국 핫플 주점",
+                "tag": "전국 각 지역 술집",
             },
             {
-                "q": "서울 을지로 성수 창원 부산 술집 핫플 포차 이자카야 when:7d",
+                "q": "(창원 OR 부산 OR 대구 OR 강릉 OR 전주) 술집 이자카야 포차 안주 맛집 when:14d",
                 "hl": "ko",
                 "gl": "KR",
                 "ceid": "KR:ko",
-                "cat": "주요 상권 핫플",
-                "tag": "수도권·영남·전국 7일",
+                "cat": "로컬 성지 술집",
+                "tag": "영남·충청·호남·강원",
             },
             {
-                "q": "(site:instagram.com OR site:youtube.com) 전국 술집 추천 안주 핫플 when:7d",
+                "q": "을지로 성수 홍대 종로 술집 포차 야장 안주 맛집 when:14d",
                 "hl": "ko",
                 "gl": "KR",
                 "ceid": "KR:ko",
-                "cat": "SNS 전국 주점",
-                "tag": "전국 각 지역 7일",
+                "cat": "수도권 핫플 주점",
+                "tag": "서울·수도권 술집",
             },
         ],
     },
@@ -166,6 +195,16 @@ def clean_text(raw: str) -> str:
     unescaped = html.unescape(raw or "")
     no_tags = re.sub(r"<[^>]+>", " ", unescaped)
     return " ".join(no_tags.split()).strip()
+
+
+def is_valid_food_title(title: str) -> bool:
+    if not title or len(title) < 4:
+        return False
+    lowered = title.lower()
+    for pat in NOISE_PATTERNS:
+        if re.search(pat, lowered):
+            return False
+    return any(kw.lower() in lowered for kw in FOOD_MUST_KEYWORDS)
 
 
 def parse_pub_date(pub_str: str):
@@ -181,7 +220,6 @@ def parse_pub_date(pub_str: str):
 
 
 def extract_article_image(article_url: str) -> str:
-    """원문에서 실제 대표 이미지(og:image / twitter:image)만 추출. 없으면 빈 문자열 반환."""
     if not article_url:
         return ""
     try:
@@ -241,14 +279,15 @@ def fetch_rss_candidates(q_cfg: dict):
             if " - " in raw_title:
                 title, source_name = raw_title.rsplit(" - ", 1)
             else:
-                title, source_name = raw_title, "웹/SNS 반응"
+                title, source_name = raw_title, "푸드 채널"
 
-            if not title:
+            title = title.strip()
+            if not is_valid_food_title(title):
                 continue
 
             items.append(
                 {
-                    "title": title.strip(),
+                    "title": title,
                     "source": source_name.strip(),
                     "link": link,
                     "dt": dt or NOW_KST,
@@ -267,32 +306,57 @@ def build_entry(idx: int, file_stem: str, cand: dict, menu_cfg: dict) -> dict:
     note_prefix = menu_cfg["note_prefix"]
     photo_url = extract_article_image(cand["link"])
 
-    korean_summary = (
-        f"최근 7일간 '{cand['cat']}' 채널({source})에서 주목받은 '{title}' 반응 사례입니다. "
-        "지역·메뉴 특성과 화제 포인트를 중심으로 요약했으며, 출처 링크에서 원문과 상세 내용을 확인할 수 있습니다."
-    )
-
-    recipe_or_notes = [
-        f"{note_prefix} 1: '{title}'의 핵심 재료·대표 요리·지역/매장 포인트를 먼저 확인합니다.",
-        f"{note_prefix} 2: 맛의 균형(감칠맛·향신료/양념·식감·페어링)을 맞추고 출처 원문으로 세부 정보를 확인합니다.",
-    ]
-
-    steps = [
-        "출처 링크를 열어 최근 7일 반응 원문과 상세 레시피·위치·후기를 확인합니다.",
-        "저장(북마크) 및 체크리스트 기능을 활용해 나만의 레시피·방문 노트로 기록합니다.",
-    ]
+    if file_stem == "recipes":
+        summary = (
+            f"'{title}' 레시피 핵심 정리입니다. 주재료 손질과 양념 비율, 불 조절 포인트를 확인해 "
+            "집밥이나 홈술 안주로 바로 활용할 수 있습니다."
+        )
+        notes = [
+            f"{note_prefix} 1: 주재료와 기본 양념(간장·마늘·설탕/감칠맛 베이스) 비율을 먼저 계량해 준비합니다.",
+            f"{note_prefix} 2: 센 불에서 향을 낸 뒤 재료가 눅눅해지지 않게 볶거나 끓여 식감을 살립니다.",
+        ]
+        steps = [
+            "아래 '출처 원문 보기'에서 정확한 재료 계량과 단계별 조리법을 확인합니다.",
+            "필요한 재료는 위 체크박스로 체크하면서 장보기·조리 리스트로 활용하세요.",
+        ]
+    elif file_stem == "korea_pubs":
+        summary = (
+            f"'{title}' 주점·안주 큐레이션입니다. 대표 안주 메뉴와 주종 페어링, 분위기 및 방문 팁을 "
+            "중심으로 정리했습니다."
+        )
+        notes = [
+            f"{note_prefix} 1: 시그니처 안주 메뉴와 어울리는 주종(하이볼·사케·전통주·생맥주) 조합을 확인합니다.",
+            f"{note_prefix} 2: 웨이팅 시간대와 대표 테이블 메뉴 구성을 원문에서 미리 체크하세요.",
+        ]
+        steps = [
+            "아래 '출처 원문 보기'에서 매장 위치, 대표 안주 가격, 영업시간을 확인합니다.",
+            "가보고 싶은 곳은 우측 상단 북마크로 저장해 두고 방문 리스트로 모아보세요.",
+        ]
+    else:
+        summary = (
+            f"'{title}' 음식 트렌드 요약입니다. 요즘 주목받는 메뉴 특징과 맛의 포인트, 현지·로컬 반응을 "
+            "한눈에 볼 수 있게 정리했습니다."
+        )
+        notes = [
+            f"{note_prefix} 1: 화제가 된 핵심 식재료와 조리 방식(풍미·식감·비주얼 포인트)을 살펴봅니다.",
+            f"{note_prefix} 2: 현지 인기 메뉴와 국내 적용·재현 포인트를 비교해 확인합니다.",
+        ]
+        steps = [
+            "아래 '출처 원문 보기'를 열어 상세 메뉴 구성과 현지 후기를 확인합니다.",
+            "관심 있는 메뉴는 북마크로 저장해 레시피·맛집 아이디어를 모아보세요.",
+        ]
 
     return {
-        "id": f"auto_{file_stem}_{TODAY_STR}_{idx + 1}",
+        "id": f"food_{file_stem}_{TODAY_STR}_{idx + 1}",
         "title": title,
-        "subtitle": f"{source} · {cand['dt'].strftime('%m/%d')} 반응 요약",
+        "subtitle": f"{source} · {cand['dt'].strftime('%m/%d')}",
         "category": cand["cat"],
-        "cookTime": "최근 7일",
-        "difficulty": "반응 상위",
+        "cookTime": "레시피·메뉴" if file_stem == "recipes" else "트렌드 요약",
+        "difficulty": "핵심 정리",
         "regionOrTag": cand["tag"],
         "imageUrl": photo_url,
-        "summary": korean_summary,
-        "ingredients": recipe_or_notes,
+        "summary": summary,
+        "ingredients": notes,
         "steps": steps,
         "sourceUrl": cand["link"],
     }
@@ -306,30 +370,33 @@ def run_update():
             collected.extend(fetch_rss_candidates(q_cfg))
 
         collected.sort(key=lambda x: x["dt"], reverse=True)
-        unique_top3 = []
+        unique_top5 = []
         seen = set()
         for cand in collected:
             norm_key = re.sub(r"\W+", "", cand["title"]).lower()
             if not norm_key or norm_key in seen:
                 continue
             seen.add(norm_key)
-            unique_top3.append(cand)
-            if len(unique_top3) == 3:
+            unique_top5.append(cand)
+            if len(unique_top5) == 5:
                 break
 
         final_items = []
         file_stem = filename.replace(".json", "")
-        for idx, cand in enumerate(unique_top3):
+        for idx, cand in enumerate(unique_top5):
             final_items.append(build_entry(idx, file_stem, cand, menu_cfg))
 
-        if len(final_items) < 3 and os.path.exists(filename):
+        if len(final_items) < 5 and os.path.exists(filename):
             try:
                 with open(filename, "r", encoding="utf-8") as f:
                     prev_items = json.load(f).get("items", [])
                 for prev in prev_items:
-                    if len(final_items) >= 3:
+                    if len(final_items) >= 5:
                         break
-                    prev_norm = re.sub(r"\W+", "", prev.get("title", "")).lower()
+                    prev_title = prev.get("title", "")
+                    if not is_valid_food_title(prev_title):
+                        continue
+                    prev_norm = re.sub(r"\W+", "", prev_title).lower()
                     if prev_norm and prev_norm not in seen:
                         seen.add(prev_norm)
                         final_items.append(prev)
@@ -337,8 +404,8 @@ def run_update():
                 pass
 
         payload = {
-            "updatedAt": f"{TODAY_STR} (월·수·금 15:00 KST 자동수집)",
-            "items": final_items[:3],
+            "updatedAt": f"{TODAY_STR} (월·수·금 15:00 KST 업데이트)",
+            "items": final_items[:5],
         }
         with open(filename, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=2)
