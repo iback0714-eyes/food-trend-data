@@ -2,104 +2,119 @@
   "updatedAt": "2026-12-06 (월·수·금 15:00 KST 업데이트)",
   "items": [
     {
-      "id": "food_recipes_2026-12-06_1",
-      "title": "Asian-inspired recipes capture the nation’s appetite as itsu’s viral recipes rack up millions of views",
-      "subtitle": "Retail Times · 12/04",
-      "category": "글로벌 인기 레시피",
-      "cookTime": "레시피·메뉴",
-      "difficulty": "핵심 정리",
-      "regionOrTag": "해외 화제 레시피",
-      "imageUrl": "",
-      "summary": "'Asian-inspired recipes capture the nation’s appetite as itsu’s viral recipes rack up millions of views' 레시피 핵심 정리입니다. 주재료 손질과 양념 비율, 불 조절 포인트를 확인해 집밥이나 홈술 안주로 바로 활용할 수 있습니다.",
+      "id": "hot_japanese_53034",
+      "title": "Japanese Katsudon",
+      "subtitle": "일본어 레시피 · 재료 10가지",
+      "category": "돼지고기",
+      "cookTime": "재료 10개",
+      "difficulty": "2단계 조리",
+      "regionOrTag": "일본 핫레시피",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/d8f6qx1604182128.jpg",
+      "summary": "일본어 스타일 'Japanese Katsudon' 레시피입니다. 재료를 체크하고 순서대로 조리해 보세요.",
       "ingredients": [
-        "핵심 레시피 포인트 1: 주재료와 기본 양념(간장·마늘·설탕/감칠맛 베이스) 비율을 먼저 계량해 준비합니다.",
-        "핵심 레시피 포인트 2: 센 불에서 향을 낸 뒤 재료가 눅눅해지지 않게 볶거나 끓여 식감을 살립니다."
+        "식물성 기름(1큰술)",
+        "양파(대형 1개)",
+        "돼지고기 (잘게 썬 것 1개)",
+        "야채육수 (150ml)",
+        "나는 소스(1큰술)",
+        "미린(1티스푼)",
+        "설탕 (1 작은술)",
+        "계란 (2개 풀어서)",
+        "스시밥(200g)",
+        "쪽파 (다진 것)"
       ],
       "steps": [
-        "아래 '출처 원문 보기'에서 정확한 재료 계량과 단계별 조리법을 확인합니다.",
-        "필요한 재료는 위 체크박스로 체크하면서 장보기·조리 리스트로 활용하세요."
+        "팬에 기름을 두르고 얇게 썬 양파를 황금빛 갈색이 될 때까지 볶은 다음 돈까스를 추가합니다(레시피 참조). 팬 중앙에 놓습니다. 다시, 간장, 미린, 설탕을 함께 섞고 혼합물의 3/4을 돈까스 주위로 기울입니다. 소스가 약간 걸쭉해지고 돈까스가 다시 데워지도록 몇 분 동안 지글지글 끓입니다.",
+        "풀어둔 계란을 돈까스 주위에 놓고 계란이 완전히 익었지만 여전히 약간 흐를 때까지 2-3분 동안 요리합니다. 밥을 두 그릇에 나눠 담고 각 그릇에 달걀 반 개와 돈까스 믹스를 얹은 다음 부추 위에 뿌리고 즉시 드세요. 감칠맛을 더하고 싶다면 간장을 조금 더 뿌려주세요."
       ],
-      "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOTWx1YlE0S0RST0diTzJVLWxqeWYxdVJLNk9jUmFmbnBPcGpieWZKSXQ3bVduUVVGYTgtMDhNQnM1N3RjZFU2Z3kzUEd3Yl9kajRKeERtbk0yckprNlNNZVZJZ2ZMZkVUUm1pTVJFRldXcjE0TEFGb21tcVZOaXRRT3JvNlIzZ0tmZTk1TExPU1hJN09hMEJydDN3TWdoZWxya1pyRzIwNUlraWZTMWRuZ19jd3FldGwwS0tVRG8yVlpqTmx0UGc?oc=5"
+      "sourceUrl": "https://www.bbcgoodfood.com/recipes/japanese-katsudon"
     },
     {
-      "id": "food_recipes_2026-12-06_2",
-      "title": "Nicole McLaughlin Tried 8 of the Year’s Most Viral Recipes—One Earned a Spot on Her Christmas Menu",
-      "subtitle": "Allrecipes · 11/27",
-      "category": "글로벌 인기 레시피",
-      "cookTime": "레시피·메뉴",
-      "difficulty": "핵심 정리",
-      "regionOrTag": "해외 화제 레시피",
-      "imageUrl": "",
-      "summary": "'Nicole McLaughlin Tried 8 of the Year’s Most Viral Recipes—One Earned a Spot on Her Christmas Menu' 레시피 핵심 정리입니다. 주재료 손질과 양념 비율, 불 조절 포인트를 확인해 집밥이나 홈술 안주로 바로 활용할 수 있습니다.",
+      "id": "hot_chinese_53369",
+      "title": "참깨간장을 곁들인 연두부",
+      "subtitle": "중국인 레시피 · 재료 5가지",
+      "category": "채식주의자",
+      "cookTime": "재료 5개",
+      "difficulty": "5단계 조리",
+      "regionOrTag": "중국 핫레시피",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/j9nray1765657692.jpg",
+      "summary": "중국인 스타일 '참깨간장을 곁들인 연두부' 레시피입니다. 재료를 체크하고 순서대로 조리해 보세요.",
       "ingredients": [
-        "핵심 레시피 포인트 1: 주재료와 기본 양념(간장·마늘·설탕/감칠맛 베이스) 비율을 먼저 계량해 준비합니다.",
-        "핵심 레시피 포인트 2: 센 불에서 향을 낸 뒤 재료가 눅눅해지지 않게 볶거나 끓여 식감을 살립니다."
+        "연두부(16온스)",
+        "간장(3큰술)",
+        "중국 참깨 소스(2큰술)",
+        "쪽파 (1조각)",
+        "참깨 (2 작은술)"
       ],
       "steps": [
-        "아래 '출처 원문 보기'에서 정확한 재료 계량과 단계별 조리법을 확인합니다.",
-        "필요한 재료는 위 체크박스로 체크하면서 장보기·조리 리스트로 활용하세요."
+        "두부를 준비하세요:",
+        "두부의 물기를 빼고 포장에서 조심스럽게 꺼내 큰 접시에 담습니다. 두부를 너비가 1/2인치인 판으로 조심스럽게 자릅니다. 얇게 썬 두부를 손바닥으로 가볍게 옆으로 밀어 접시 위로 부채꼴 모양이 되도록 합니다.",
+        "토핑으로 장식하고 서빙하세요.",
+        "그 위에 간장과 참깨 소스를 뿌린다. 그런 다음 파와 참깨로 장식하고 서빙하세요.",
+        "남은 음식을 단단히 덮고 최대 2일 동안 냉장 보관하세요. 냉장고에서 꺼내 바로 차갑게 드실 수도 있고, 완전히 따뜻해질 때까지 30초 단위로 전자레인지에 돌려 다시 데워 드실 수도 있습니다."
       ],
-      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMzBFbkwtX1dfdmY0WVFWdENBenBGSjdBSDlFNzRGNjVveGp1MkdMdW9nWHZZaXlMQ0V2NjZFNUVidWc2YzVfOTd3RXJSVUVNVDBVZ2pRV2NYbXljVGFhZnVhUGJKM1RGQTViTUQzX3YzSF9EeERrS0JQWlNUbkdBRQ?oc=5"
+      "sourceUrl": "https://www.simplyrecipes.com/silken-tofu-with-sesame-soy-sauce-recipe-6979877"
     },
     {
-      "id": "food_recipes_2026-12-06_3",
-      "title": "Chocolate strawberry turkeys: Viral recipe",
-      "subtitle": "FOX 7 Austin · 11/26",
-      "category": "글로벌 인기 레시피",
-      "cookTime": "레시피·메뉴",
-      "difficulty": "핵심 정리",
-      "regionOrTag": "해외 화제 레시피",
-      "imageUrl": "",
-      "summary": "'Chocolate strawberry turkeys: Viral recipe' 레시피 핵심 정리입니다. 주재료 손질과 양념 비율, 불 조절 포인트를 확인해 집밥이나 홈술 안주로 바로 활용할 수 있습니다.",
+      "id": "hot_italian_52961",
+      "title": "리코타 푸딩",
+      "subtitle": "이탈리아 사람 레시피 · 재료 8가지",
+      "category": "디저트",
+      "cookTime": "재료 8개",
+      "difficulty": "2단계 조리",
+      "regionOrTag": "이탈리아 핫레시피",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/1549542877.jpg",
+      "summary": "이탈리아 사람 스타일 '리코타 푸딩' 레시피입니다. 재료를 체크하고 순서대로 조리해 보세요.",
       "ingredients": [
-        "핵심 레시피 포인트 1: 주재료와 기본 양념(간장·마늘·설탕/감칠맛 베이스) 비율을 먼저 계량해 준비합니다.",
-        "핵심 레시피 포인트 2: 센 불에서 향을 낸 뒤 재료가 눅눅해지지 않게 볶거나 끓여 식감을 살립니다."
+        "리코타 (500g)",
+        "계란(대형 4개)",
+        "밀가루(3큰술)",
+        "설탕 (250g)",
+        "계피 (1 티스푼)",
+        "레몬 (갈은 껍질 2개)",
+        "다크 럼(5큰술)",
+        "착빙 설탕 (뿌리기)"
       ],
       "steps": [
-        "아래 '출처 원문 보기'에서 정확한 재료 계량과 단계별 조리법을 확인합니다.",
-        "필요한 재료는 위 체크박스로 체크하면서 장보기·조리 리스트로 활용하세요."
+        "리코타 치즈를 으깨고 달걀 노른자를 잘 섞은 후 밀가루, 설탕, 계피, 갈은 레몬 껍질, 럼을 넣고 잘 섞습니다. 푸드프로세서로 할 수 있어요. 달걀 흰자를 딱딱해질 때까지 휘젓고 접어서 버터와 밀가루를 바른 25cm 케이크 틀에 붓습니다. 오븐에서 180°C/160°C 팬/가스 4로 약 40분 동안 또는 단단해질 때까지 굽습니다.",
+        "착빙 설탕을 뿌린 뜨겁거나 차가운 음식을 제공하십시오."
       ],
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBGbXNLandQSU03eEZIY0VsSDNoMmZaeDNpb2ZHNXc3aEcwWFlzRnFpVlBJRHpGZ0RaTzJTRG9mSjZVcnNjMENfUlhYSkxYVmtfdWtBVkQxWlh4Zl9GczZWNXpib9IBaEFVX3lxTE90RjNjeUZkWUZQSUVYc2RuVFJNY2NTSVZuTldWXzhwbHBVYXV0MTlQU01MSGlzV0l0NmZhVHJUZkNrQU52Snl1QXI1TmRBcXJLZTk1R0hDcDc3NjVpS0hLelo4OFBsZC11?oc=5"
+      "sourceUrl": "https://thehappyfoodie.co.uk/recipes/ricotta-cake-budino-di-ricotta"
     },
     {
-      "id": "auto_recipes_2026-12-06_2",
-      "title": "딸기 머랭롤 한 번에 성공하기(+꿀팁) | 딸기 듬뿍 머랭롤 만들기 🍓",
-      "subtitle": "YouTube · 12/06 반응 요약",
-      "category": "SNS/레딧/유튜브",
-      "cookTime": "최근 7일",
-      "difficulty": "반응 상위",
-      "regionOrTag": "최근 7일 반응",
-      "imageUrl": "",
-      "summary": "최근 7일간 'SNS/레딧/유튜브' 채널(YouTube)에서 주목받은 '딸기 머랭롤 한 번에 성공하기(+꿀팁) | 딸기 듬뿍 머랭롤 만들기 🍓' 반응 사례입니다. 지역·메뉴 특성과 화제 포인트를 중심으로 요약했으며, 출처 링크에서 원문과 상세 내용을 확인할 수 있습니다.",
+      "id": "hot_thai_53203",
+      "title": "태국 쌀국수 샐러드",
+      "subtitle": "태국어 레시피 · 재료 15가지",
+      "category": "채식주의자",
+      "cookTime": "재료 15개",
+      "difficulty": "4단계 조리",
+      "regionOrTag": "태국 핫레시피",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/6g3rso1763486069.jpg",
+      "summary": "태국어 스타일 '태국 쌀국수 샐러드' 레시피입니다. 재료를 체크하고 순서대로 조리해 보세요.",
       "ingredients": [
-        "레시피 노트 1: '딸기 머랭롤 한 번에 성공하기(+꿀팁) | 딸기 듬뿍 머랭롤 만들기 🍓'의 핵심 재료·대표 요리·지역/매장 포인트를 먼저 확인합니다.",
-        "레시피 노트 2: 맛의 균형(감칠맛·향신료/양념·식감·페어링)을 맞추고 출처 원문으로 세부 정보를 확인합니다."
+        "당면 쌀국수 (1/2봉지)",
+        "콩나물 (200g)",
+        "라임(제스트와 즙 2개)",
+        "생선 소스(2-3큰술)",
+        "머스코바도 설탕(1티스푼)",
+        "붉은 양파(1개 슬라이스)",
+        "양상추 (소 2개)",
+        "다진 돼지고기 (500g)",
+        "생강(손잡이)",
+        "카이엔 고추(핀치)",
+        "해바라기유(1티스푼)",
+        "참깨(2큰술)",
+        "기름 (1 티스푼)",
+        "등심 스테이크 (4)",
+        "붉은 고추(1개 슬라이스)"
       ],
       "steps": [
-        "출처 링크를 열어 최근 7일 반응 원문과 상세 레시피·위치·후기를 확인합니다.",
-        "저장(북마크) 및 체크리스트 기능을 활용해 나만의 레시피·방문 노트로 기록합니다."
+        "내열용기에 면과 콩나물을 넣고 끓는 물을 부어주세요. 4분간 또는 국수가 부드러워질 때까지 그대로 둡니다. 물기를 뺀 후 흐르는 찬물에 식혀서 다시 물기를 빼주세요. 그릇으로 돌아갑니다.",
+        "라임 껍질과 주스, 생선 소스 또는 간장과 설탕을 함께 섞습니다. 적양파와 양상추를 국수에 넣고 섞습니다.",
+        "다진 고기를 만들려면 프라이팬에 약간의 기름을 두르고 다진 돼지고기 500g, 간 생강 약간, 고춧가루 또는 고춧가루를 꼬집어 다진 고기가 갈색이 되고 익을 때까지 10분간 볶습니다. 국수에 섞어서 4개의 그릇에 나눠 담아 따뜻하게 드세요.",
+        "스테이크로 만들려면 쌀국수 샐러드를 만들어 보세요. 프라이팬에 해바라기유 1티스푼을 가열합니다. 참깨 2큰술을 접시에 담습니다. 4 x 175g 설로인 스테이크에 1 티스푼의 오일을 바르고 참깨를 눌러줍니다. 미디엄 레어로 5분간 튀기고 중간에 뒤집어 주세요. 5분간 휴지시킨 후 얇게 썰어주세요. 씨를 제거하고 잘게 썬 붉은 고추 1개와 민트 잎 한 줌을 국수에 넣습니다. 스테이크를 얹어 서빙하세요."
       ],
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAxdDJoUFF6Wnp2dExJTDduYjdlRkF1OHg1bWhnbDJ3OE9lX3Z0b1cwVEc4UlhScmcyUW5GOWpfREdpY3oxUmxCMFdIRHcwblp3eGowZy13?oc=5"
-    },
-    {
-      "id": "auto_recipes_2026-12-06_3",
-      "title": "Viral Korean chocolate mochi mukbang🍫Would you wait in line for this? #dessert #koreandessert #mochi #korea",
-      "subtitle": "Instagram · 12/06 반응 요약",
-      "category": "SNS/레딧/유튜브",
-      "cookTime": "최근 7일",
-      "difficulty": "반응 상위",
-      "regionOrTag": "최근 7일 반응",
-      "imageUrl": "",
-      "summary": "최근 7일간 'SNS/레딧/유튜브' 채널(Instagram)에서 주목받은 'Viral Korean chocolate mochi mukbang🍫Would you wait in line for this? #dessert #koreandessert #mochi #korea' 반응 사례입니다. 지역·메뉴 특성과 화제 포인트를 중심으로 요약했으며, 출처 링크에서 원문과 상세 내용을 확인할 수 있습니다.",
-      "ingredients": [
-        "레시피 노트 1: 'Viral Korean chocolate mochi mukbang🍫Would you wait in line for this? #dessert #koreandessert #mochi #korea'의 핵심 재료·대표 요리·지역/매장 포인트를 먼저 확인합니다.",
-        "레시피 노트 2: 맛의 균형(감칠맛·향신료/양념·식감·페어링)을 맞추고 출처 원문으로 세부 정보를 확인합니다."
-      ],
-      "steps": [
-        "출처 링크를 열어 최근 7일 반응 원문과 상세 레시피·위치·후기를 확인합니다.",
-        "저장(북마크) 및 체크리스트 기능을 활용해 나만의 레시피·방문 노트로 기록합니다."
-      ],
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA1RUhieDhEeUVJSEszUFV5UnRYcVJVMHhxNEJrNEppTDlWTzNYNmNOYjdjZ2dRYnZ0MUpTcUpieGYtTlYxR1FBc3k3MnZJNDFwbGh6R2R3?oc=5"
+      "sourceUrl": "https://www.bbcgoodfood.com/recipes/thai-rice-noodle-salad"
     }
   ]
 }

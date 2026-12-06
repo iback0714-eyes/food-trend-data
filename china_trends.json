@@ -2,64 +2,143 @@
   "updatedAt": "2026-12-06 (월·수·금 15:00 KST 업데이트)",
   "items": [
     {
-      "id": "food_china_trends_2026-12-06_1",
-      "title": "深圳美食｜8000㎡潮汕饭店明档点菜 必食天妇罗濑尿虾虾膏会流心",
-      "subtitle": "香港01 · 12/03",
-      "category": "중국 현지 지역요리",
-      "cookTime": "트렌드 요약",
-      "difficulty": "핵심 정리",
-      "regionOrTag": "사천·광동·로컬 미식",
-      "imageUrl": "",
-      "summary": "'深圳美食｜8000㎡潮汕饭店明档点菜 必食天妇罗濑尿虾虾膏会流心' 음식 트렌드 요약입니다. 요즘 주목받는 메뉴 특징과 맛의 포인트, 현지·로컬 반응을 한눈에 볼 수 있게 정리했습니다.",
+      "id": "cn_meal_53369",
+      "title": "참깨간장을 곁들인 연두부",
+      "subtitle": "중국인 레시피 · 재료 5가지",
+      "category": "채식주의자",
+      "cookTime": "재료 5개",
+      "difficulty": "5단계 조리",
+      "regionOrTag": "중식 레시피",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/j9nray1765657692.jpg",
+      "summary": "중국인 스타일 '참깨간장을 곁들인 연두부' 레시피입니다. 재료를 체크하고 순서대로 조리해 보세요.",
       "ingredients": [
-        "중식 요리 포인트 1: 화제가 된 핵심 식재료와 조리 방식(풍미·식감·비주얼 포인트)을 살펴봅니다.",
-        "중식 요리 포인트 2: 현지 인기 메뉴와 국내 적용·재현 포인트를 비교해 확인합니다."
+        "연두부(16온스)",
+        "간장(3큰술)",
+        "중국 참깨 소스(2큰술)",
+        "쪽파 (1조각)",
+        "참깨 (2 작은술)"
       ],
       "steps": [
-        "아래 '출처 원문 보기'를 열어 상세 메뉴 구성과 현지 후기를 확인합니다.",
-        "관심 있는 메뉴는 북마크로 저장해 레시피·맛집 아이디어를 모아보세요."
+        "두부를 준비하세요:",
+        "두부의 물기를 빼고 포장에서 조심스럽게 꺼내 큰 접시에 담습니다. 두부를 너비가 1/2인치인 판으로 조심스럽게 자릅니다. 얇게 썬 두부를 손바닥으로 가볍게 옆으로 밀어 접시 위로 부채꼴 모양이 되도록 합니다.",
+        "토핑으로 장식하고 서빙하세요.",
+        "그 위에 간장과 참깨 소스를 뿌린다. 그런 다음 파와 참깨로 장식하고 서빙하세요.",
+        "남은 음식을 단단히 덮고 최대 2일 동안 냉장 보관하세요. 냉장고에서 꺼내 바로 차갑게 드실 수도 있고, 완전히 따뜻해질 때까지 30초 단위로 전자레인지에 돌려 다시 데워 드실 수도 있습니다."
       ],
-      "sourceUrl": "https://news.google.com/rss/articles/CBMilwNBVV95cUxQM0FXLUtweURMV1ZMdEtUSVN6ZnV1M3RaQTZ0T1RDT1ZfWkpjWWNieUVva0I5cTNSc2FSOThQTjA4bXh2WnhpZ0xVa2hScmkxVEZYNXljelBWLUZDeXBYcC1mQTMxQVhOWUZVZFFtVkFYakxkRkhrNUpvMGRPVmxHb0w0ZllUalpxcTZjMWRrRjZnN1MyTDJqdmhPYXRKZXRBYXZNVUUtcVJMeE5fQmZHVTA0V010X2ZaZ250bmU2ZndvOXlLY1A5T2RPT19pV0doWHRfWWJvT2xXenVXbktQbjNPT3dCdTEzRGx6MXp1SFhGUFA5T1JWbnBkbkNTT3ltQjBWc3FncWF3OHk2SFRhb3o0dm9fUnhSUUZGOFdBSkljSTdTUGhDaS1oTjlKTmd3UVByYm80NFJnYVFMTVEyMGU1ckVlaGpYUEUxNm8wTEdtcEs2aV9GNFFYNTQ1V3hzN09lbWs3c04xaUE4MEt2RVRZcFNzZVU3RVVfbWZuQ2NqekMta1k1VFJ6bkZYZTByLUJOR0hKVQ?oc=5"
+      "sourceUrl": "https://www.simplyrecipes.com/silken-tofu-with-sesame-soy-sauce-recipe-6979877"
     },
     {
-      "id": "food_china_trends_2026-12-06_2",
-      "title": "Cooking",
-      "subtitle": "Britannica · 11/28",
-      "category": "글로벌 중식 요리",
-      "cookTime": "트렌드 요약",
-      "difficulty": "핵심 정리",
-      "regionOrTag": "중식 미식 트렌드",
-      "imageUrl": "",
-      "summary": "'Cooking' 음식 트렌드 요약입니다. 요즘 주목받는 메뉴 특징과 맛의 포인트, 현지·로컬 반응을 한눈에 볼 수 있게 정리했습니다.",
+      "id": "cn_meal_53368",
+      "title": "새우를 넣은 싱가포르 국수",
+      "subtitle": "중국인 레시피 · 재료 18가지",
+      "category": "해산물",
+      "cookTime": "재료 18개",
+      "difficulty": "8단계 조리",
+      "regionOrTag": "중식 레시피",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/f3cxnc1765656994.jpg",
+      "summary": "중국인 스타일 '새우를 넣은 싱가포르 국수' 레시피입니다. 재료를 체크하고 순서대로 조리해 보세요.",
       "ingredients": [
-        "중식 요리 포인트 1: 화제가 된 핵심 식재료와 조리 방식(풍미·식감·비주얼 포인트)을 살펴봅니다.",
-        "중식 요리 포인트 2: 현지 인기 메뉴와 국내 적용·재현 포인트를 비교해 확인합니다."
+        "참기름 (2 작은술)",
+        "간장(2큰술)",
+        "양념 쌀식초(2큰술)",
+        "당면 쌀국수 (6온스)",
+        "계란(대형 2개)",
+        "간 생강(2테이블스푼)",
+        "마늘(잘게 다진 1쪽)",
+        "당근 (2)",
+        "할라피뇨(1조각)",
+        "양파(1/2개)",
+        "소금(1/2작은술)",
+        "햄 (4온스)",
+        "나파 양배추 (1/2)",
+        "쪽파 (4)",
+        "홍고추(1/2)",
+        "카레가루(2티스푼)",
+        "새우 (1/2파운드)",
+        "고수잎 (2테이블스푼)"
       ],
       "steps": [
-        "아래 '출처 원문 보기'를 열어 상세 메뉴 구성과 현지 후기를 확인합니다.",
-        "관심 있는 메뉴는 북마크로 저장해 레시피·맛집 아이디어를 모아보세요."
+        "달콤한 양파를 먹고 싶다면 Vidalia, OSO Sweet 또는 Walla Walla를 찾으세요. 매우 달콤한 품종이 이 볶음 요리에 더 적합합니다. 왜냐하면 요리가 끝날 때 양파가 여전히 약간 아삭아삭해지기 때문입니다.",
+        "소스를 만드세요:",
+        "그릇에 참기름, 간장, 쌀식초를 섞습니다.",
+        "쌀국수 요리하기:",
+        "큰 냄비에 물을 넣고 끓인 후 면을 넣고 집게를 사용하여 면이 잠길 정도로 돌려줍니다. 2분 동안 또는 부드러워질 때까지 조리하지만 여전히 약간의 입김이 남아 있을 때까지 조리합니다(프라이팬에 추가하면 조금 더 조리됩니다).",
+        "물기를 빼고 찬물로 헹구고 가위로 여러 번 잘라서 더 짧은 길이로 만듭니다.",
+        "계란을 스크램블하세요:",
+        "작은 그릇에 계란을 함께 휘젓습니다. 프라이팬이나 더치 오븐을 중간 불로 가열합니다. 땅콩이나 카놀라유 1테이블스푼을 추가합니다. 계란을 추가하고 2분 동안 또는 크고 부드러운 커드가 형성될 때까지 스크램블합니다. 팬에서 접시나 그릇으로 옮깁니다."
       ],
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1jRXNsXzl2U2VqamhPOVJTS1Q4aF92ZHNXZFFqUEhvRzMxa095a2NqUU4tY3M1NkFRNS1uejhhbkVGdVplVTlZaDBwWmhOTjQ4VGc?oc=5"
+      "sourceUrl": "https://www.simplyrecipes.com/recipes/singapore_noodles_with_shrimp/"
     },
     {
-      "id": "food_china_trends_2026-12-06_3",
-      "title": "【川菜文化】民国人笔下的成都美食||王欣",
-      "subtitle": "news.qq.com · 11/27",
-      "category": "중국 현지 지역요리",
-      "cookTime": "트렌드 요약",
-      "difficulty": "핵심 정리",
-      "regionOrTag": "사천·광동·로컬 미식",
-      "imageUrl": "",
-      "summary": "'【川菜文化】民国人笔下的成都美食||王欣' 음식 트렌드 요약입니다. 요즘 주목받는 메뉴 특징과 맛의 포인트, 현지·로컬 반응을 한눈에 볼 수 있게 정리했습니다.",
+      "id": "cn_meal_53376",
+      "title": "탕수육 치킨",
+      "subtitle": "중국인 레시피 · 재료 13가지",
+      "category": "닭",
+      "cookTime": "재료 13개",
+      "difficulty": "8단계 조리",
+      "regionOrTag": "중식 레시피",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/arzs741766434335.jpg",
+      "summary": "중국인 스타일 '탕수육 치킨' 레시피입니다. 재료를 체크하고 순서대로 조리해 보세요.",
       "ingredients": [
-        "중식 요리 포인트 1: 화제가 된 핵심 식재료와 조리 방식(풍미·식감·비주얼 포인트)을 살펴봅니다.",
-        "중식 요리 포인트 2: 현지 인기 메뉴와 국내 적용·재현 포인트를 비교해 확인합니다."
+        "닭 허벅지 (1파운드)",
+        "달걀 흰자(대형 1개)",
+        "코셔 소금(1티스푼)",
+        "옥수수 전분(2티스푼)",
+        "파인애플 청크(10온스)",
+        "파인애플 주스(1/4컵)",
+        "백식초(1/4컵)",
+        "토마토 케첩(1/4컵)",
+        "흑설탕(3큰술)",
+        "기름 (4 티스푼)",
+        "붉은 고추(잘게 썬 것 1개)",
+        "노란 고추(잘게 썬 것 1개)",
+        "생강(1티스푼)"
       ],
       "steps": [
-        "아래 '출처 원문 보기'를 열어 상세 메뉴 구성과 현지 후기를 확인합니다.",
-        "관심 있는 메뉴는 북마크로 저장해 레시피·맛집 아이디어를 모아보세요."
+        "닭고기에 달걀 흰자를 입힙니다.",
+        "그릇에 닭고기와 달걀 흰자, 코셔 소금 1/2티스푼, 옥수수 전분을 섞습니다. 닭고기가 고르게 코팅되도록 저어주세요. 실온에 15분 동안 두거나 냉장고에 최대 하룻밤 동안 놓아두세요.",
+        "새콤달콤한 소스를 만드세요:",
+        "파인애플 주스, 식초, 케첩, 코셔 소금 1/2티스푼, 흑설탕을 함께 휘젓습니다.",
+        "센 불로 닭고기를 볶습니다:",
+        "큰 프라이팬을 가열하거나 물 한 방울이 즉시 지글지글 끓고 증발할 때까지 센 불로 가열합니다. 식용유 1큰술을 두르고 휘저어 코팅해줍니다. 팬이 매우 뜨겁다는 것이 중요합니다.",
+        "닭고기를 추가하고 조각을 한 층으로 펼칩니다. 바닥이 갈색이 될 때까지 닭고기를 손대지 않고 1분간 튀겨주세요.",
+        "뒤집어 반대쪽도 1분간 튀겨주세요. 닭고기의 중앙 부분은 여전히 ​​분홍빛을 띠고 있어야 합니다. 깨끗한 접시에 닭고기를 담고 팬에 기름을 최대한 남겨둡니다."
       ],
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBibGk4Rm45dlZ0YUQwMFFBQmloYW5HclBJaHVwMGhDZ0l3bEF3ZldWdVNteGJ3Y1Y2S0NpT1FybFoxX1pNLUtiempqWFFkeDU3WnJGNTV3?oc=5"
+      "sourceUrl": "https://www.simplyrecipes.com/recipes/sweet_and_sour_chicken/"
+    },
+    {
+      "id": "cn_meal_52949",
+      "title": "탕수육",
+      "subtitle": "중국인 레시피 · 재료 10가지",
+      "category": "돼지고기",
+      "cookTime": "재료 10개",
+      "difficulty": "8단계 조리",
+      "regionOrTag": "중식 레시피",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/1529442316.jpg",
+      "summary": "중국인 스타일 '탕수육' 레시피입니다. 재료를 체크하고 순서대로 조리해 보세요.",
+      "ingredients": [
+        "돼지고기 (200g)",
+        "계란 (1)",
+        "물 (대시)",
+        "소금(1/2작은술)",
+        "설탕 (1 작은술)",
+        "간장 (10g)",
+        "전분 (10g)",
+        "토마토 퓨레 (30g)",
+        "식초(10g)",
+        "고수풀 (대쉬)"
+      ],
+      "steps": [
+        "준비",
+        "1. 그릇에 달걀을 깨뜨려 담는다. 달걀 흰자와 노른자를 분리하세요.",
+        "탕수육",
+        "2. 돼지고기 안심을 가늘게 채 썬다.",
+        "3. 소금 한 꼬집, 전분 1작은술, 진간장 2작은술, 달걀 흰자 1개를 넣어 양념장을 준비합니다.",
+        "4. 돼지고기를 20분 정도 재워주세요.",
+        "5. 남은 전분을 그릇에 담아주세요. 물과 식초를 조금 넣어 전분 소스를 만듭니다.",
+        "탕수육"
+      ],
+      "sourceUrl": "https://www.chinahighlights.com/travelguide/chinese-food/cooking/sweet-sour-pork.htm"
     }
   ]
 }
