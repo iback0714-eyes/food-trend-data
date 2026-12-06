@@ -12,51 +12,155 @@ NOW_KST = datetime.now(KST)
 TODAY_STR = NOW_KST.strftime("%Y-%m-%d")
 CUTOFF_DT = NOW_KST - timedelta(days=7)
 
-# 메뉴별 다중 채널(레딧, 유튜브, 웹, 인스타, 웨이보, X 등) 7일 반응 탐색 설정
 MENU_SOURCES = {
     "recipes.json": {
         "photo": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800",
         "note_prefix": "레시피 노트",
         "queries": [
-            {"q": '(site:reddit.com OR site:youtube.com OR site:instagram.com) (recipe OR 레시피) viral OR 인기 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "SNS/레딧/유튜브", "tag": "최근 7일 반응"},
-            {"q": 'viral recipe tiktok instagram youtube cooking when:7d', "hl": "en-US", "gl": "US", "ceid": "US:en", "cat": "글로벌 레시피", "tag": "최근 7일 반응"},
-            {"q": '초간단 황금레시피 안주 요리 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "국내 핫레시피", "tag": "최근 7일 반응"},
+            {
+                "q": "(site:reddit.com OR site:youtube.com OR site:instagram.com) (recipe OR 레시피) viral OR 인기 when:7d",
+                "hl": "ko",
+                "gl": "KR",
+                "ceid": "KR:ko",
+                "cat": "SNS/레딧/유튜브",
+                "tag": "최근 7일 반응",
+            },
+            {
+                "q": "viral recipe tiktok instagram youtube cooking when:7d",
+                "hl": "en-US",
+                "gl": "US",
+                "ceid": "US:en",
+                "cat": "글로벌 레시피",
+                "tag": "최근 7일 반응",
+            },
+            {
+                "q": "초간단 황금레시피 안주 요리 when:7d",
+                "hl": "ko",
+                "gl": "KR",
+                "ceid": "KR:ko",
+                "cat": "국내 핫레시피",
+                "tag": "최근 7일 반응",
+            },
         ],
     },
     "korea_trends.json": {
         "photo": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800",
         "note_prefix": "트렌드 & 레시피 노트",
         "queries": [
-            {"q": '(site:instagram.com OR site:youtube.com OR x.com) 한국 음식 트렌드 맛집 디저트 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "SNS/X/인스타", "tag": "한국 트렌드 7일"},
-            {"q": '성수 연남 편의점 신상 디저트 맛집 트렌드 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "K-푸드/디저트", "tag": "한국 트렌드 7일"},
-            {"q": '한식 트렌드 신메뉴 외식 이슈 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "한식/외식", "tag": "한국 트렌드 7일"},
+            {
+                "q": "(site:instagram.com OR site:youtube.com OR x.com) 한국 음식 트렌드 맛집 디저트 when:7d",
+                "hl": "ko",
+                "gl": "KR",
+                "ceid": "KR:ko",
+                "cat": "SNS/X/인스타",
+                "tag": "한국 트렌드 7일",
+            },
+            {
+                "q": "성수 연남 편의점 신상 디저트 맛집 트렌드 when:7d",
+                "hl": "ko",
+                "gl": "KR",
+                "ceid": "KR:ko",
+                "cat": "K-푸드/디저트",
+                "tag": "한국 트렌드 7일",
+            },
+            {
+                "q": "한식 트렌드 신메뉴 외식 이슈 when:7d",
+                "hl": "ko",
+                "gl": "KR",
+                "ceid": "KR:ko",
+                "cat": "한식/외식",
+                "tag": "한국 트렌드 7일",
+            },
         ],
     },
     "japan_trends.json": {
         "photo": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800",
         "note_prefix": "로컬 & 레시피 노트",
         "queries": [
-            {"q": '일본 음식 트렌드 도쿄 오사카 맛집 디저트 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "일본 트렌드", "tag": "일본 7일 반응"},
-            {"q": '(site:x.com OR site:youtube.com) 日本 グルメ 話題 レシピ when:7d', "hl": "ja", "gl": "JP", "ceid": "JP:ja", "cat": "X/유튜브/일본어", "tag": "일본 현지 7일"},
-            {"q": 'japan food trend ramen dessert viral when:7d', "hl": "en-US", "gl": "US", "ceid": "US:en", "cat": "글로벌/일본", "tag": "일본 7일 반응"},
+            {
+                "q": "일본 음식 트렌드 후쿠오카 홋카이도 교토 나고야 도쿄 오사카 맛집 when:7d",
+                "hl": "ko",
+                "gl": "KR",
+                "ceid": "KR:ko",
+                "cat": "일본 전국 트렌드",
+                "tag": "후쿠오카·홋카이도·교토·전국",
+            },
+            {
+                "q": "(site:x.com OR site:youtube.com) (福岡 OR 北海道 OR 京都 OR 名古屋 OR 東京 OR 大阪) グルメ トレンド レシピ when:7d",
+                "hl": "ja",
+                "gl": "JP",
+                "ceid": "JP:ja",
+                "cat": "일본 현지 X/유튜브",
+                "tag": "일본 각 지역 7일",
+            },
+            {
+                "q": "japan food trend fukuoka hokkaido kyoto food viral when:7d",
+                "hl": "en-US",
+                "gl": "US",
+                "ceid": "US:en",
+                "cat": "글로벌/일본 로컬",
+                "tag": "일본 각 지역 7일",
+            },
         ],
     },
     "china_trends.json": {
         "photo": "https://images.unsplash.com/photo-1552611052-33e04de081de?w=800",
         "note_prefix": "트렌드 & 레시피 노트",
         "queries": [
-            {"q": '중국 음식 트렌드 훠궈 밀크티 마라 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "중국 트렌드", "tag": "중국 7일 반응"},
-            {"q": '(site:weibo.com OR x.com) 美食 网红 奶茶 火锅 when:7d', "hl": "zh-CN", "gl": "CN", "ceid": "CN:zh-Hans", "cat": "웨이보/X/중식", "tag": "중국 현지 7일"},
-            {"q": 'chinese food trend hotpot tea viral when:7d', "hl": "en-US", "gl": "US", "ceid": "US:en", "cat": "글로벌/중식", "tag": "중국 7일 반응"},
+            {
+                "q": "중국 음식 트렌드 사천요리 광동요리 딤섬 볶음요리 로컬 맛집 when:7d",
+                "hl": "ko",
+                "gl": "KR",
+                "ceid": "KR:ko",
+                "cat": "사천·광동·중식전반",
+                "tag": "중국 중식 트렌드 7일",
+            },
+            {
+                "q": "(site:weibo.com OR x.com) (川菜 OR 粤菜 OR 点心 OR 烧腊 OR 地方菜 OR 美食) when:7d",
+                "hl": "zh-CN",
+                "gl": "CN",
+                "ceid": "CN:zh-Hans",
+                "cat": "웨이보/X/지역중식",
+                "tag": "사천·광동·현지 7일",
+            },
+            {
+                "q": "sichuan cantonese dim sum chinese food trend recipe when:7d",
+                "hl": "en-US",
+                "gl": "US",
+                "ceid": "US:en",
+                "cat": "글로벌/사천·광동",
+                "tag": "중국 중식 트렌드 7일",
+            },
         ],
     },
     "korea_pubs.json": {
         "photo": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800",
         "note_prefix": "주점 & 페어링 노트",
         "queries": [
-            {"q": '서울 을지로 성수 술집 핫플 포차 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "수도권 핫플", "tag": "최근 7일 술집"},
-            {"q": '창원 부산 술집 핫플 이자카야 포차 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "창원/부산 핫플", "tag": "최근 7일 술집"},
-            {"q": '(site:instagram.com OR site:youtube.com) 술집 추천 안주 맛집 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "SNS 핫플 주점", "tag": "최근 7일 술집"},
+            {
+                "q": "전국 술집 핫플 포차 이자카야 와인바 대구 대전 광주 제주 강릉 when:7d",
+                "hl": "ko",
+                "gl": "KR",
+                "ceid": "KR:ko",
+                "cat": "전국 핫플 술집",
+                "tag": "전국 각 지역 7일",
+            },
+            {
+                "q": "서울 을지로 성수 창원 부산 술집 핫플 포차 이자카야 when:7d",
+                "hl": "ko",
+                "gl": "KR",
+                "ceid": "KR:ko",
+                "cat": "주요 상권 핫플",
+                "tag": "수도권·영남·전국 7일",
+            },
+            {
+                "q": "(site:instagram.com OR site:youtube.com) 전국 술집 추천 안주 핫플 when:7d",
+                "hl": "ko",
+                "gl": "KR",
+                "ceid": "KR:ko",
+                "cat": "SNS 전국 주점",
+                "tag": "전국 각 지역 7일",
+            },
         ],
     },
 }
@@ -131,12 +235,12 @@ def build_entry(idx: int, file_stem: str, cand: dict, menu_cfg: dict) -> dict:
 
     korean_summary = (
         f"최근 7일간 '{cand['cat']}' 채널({source})에서 주목받은 '{title}' 반응 사례입니다. "
-        "화제성과 실용·경험 포인트를 중심으로 정리했으며, 출처 링크에서 원문과 상세 후기를 확인할 수 있습니다."
+        "지역·메뉴 특성과 화제 포인트를 중심으로 요약했으며, 출처 링크에서 원문과 상세 내용을 확인할 수 있습니다."
     )
 
     recipe_or_notes = [
-        f"{note_prefix} 1: 핵심 주제 '{title}'의 주재료·대표 메뉴·방문 포인트를 먼저 확인합니다.",
-        f"{note_prefix} 2: 조리/즐기기 시 맛의 균형(단맛·감칠맛·식감·페어링)을 맞추고 출처 원문으로 세부 정보를 검증합니다.",
+        f"{note_prefix} 1: '{title}'의 핵심 재료·대표 요리·지역/매장 포인트를 먼저 확인합니다.",
+        f"{note_prefix} 2: 맛의 균형(감칠맛·향신료/양념·식감·페어링)을 맞추고 출처 원문으로 세부 정보를 확인합니다.",
     ]
 
     steps = [
@@ -167,7 +271,6 @@ def run_update():
         for q_cfg in menu_cfg["queries"]:
             collected.extend(fetch_rss_candidates(q_cfg))
 
-        # 최신순 정렬 후 중복 제목 제거하고 최대 3개만 선별
         collected.sort(key=lambda x: x["dt"], reverse=True)
         unique_top3 = []
         seen = set()
@@ -180,7 +283,6 @@ def run_update():
             if len(unique_top3) == 3:
                 break
 
-        # 7일 필터 결과가 3개 미만일 경우 기존 파일 항목으로 최대 3개 채움
         final_items = []
         file_stem = filename.replace(".json", "")
         for idx, cand in enumerate(unique_top3):
