@@ -1,4 +1,5 @@
 import email.utils
+import html
 import json
 import os
 import re
@@ -14,7 +15,11 @@ CUTOFF_DT = NOW_KST - timedelta(days=7)
 
 MENU_SOURCES = {
     "recipes.json": {
-        "photo": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800",
+        "photos": [
+            "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800",
+            "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800",
+            "https://images.unsplash.com/photo-1544025162-d76694265947?w=800",
+        ],
         "note_prefix": "레시피 노트",
         "queries": [
             {
@@ -44,7 +49,11 @@ MENU_SOURCES = {
         ],
     },
     "korea_trends.json": {
-        "photo": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800",
+        "photos": [
+            "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800",
+            "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800",
+            "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=800",
+        ],
         "note_prefix": "트렌드 & 레시피 노트",
         "queries": [
             {
@@ -74,7 +83,11 @@ MENU_SOURCES = {
         ],
     },
     "japan_trends.json": {
-        "photo": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800",
+        "photos": [
+            "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800",
+            "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800",
+            "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800",
+        ],
         "note_prefix": "로컬 & 레시피 노트",
         "queries": [
             {
@@ -104,7 +117,11 @@ MENU_SOURCES = {
         ],
     },
     "china_trends.json": {
-        "photo": "https://images.unsplash.com/photo-1552611052-33e04de081de?w=800",
+        "photos": [
+            "https://images.unsplash.com/photo-1552611052-33e04de081de?w=800",
+            "https://images.unsplash.com/photo-1525755662778-989d0524087e?w=800",
+            "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=800",
+        ],
         "note_prefix": "트렌드 & 레시피 노트",
         "queries": [
             {
@@ -134,7 +151,11 @@ MENU_SOURCES = {
         ],
     },
     "korea_pubs.json": {
-        "photo": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800",
+        "photos": [
+            "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800",
+            "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800",
+            "https://images.unsplash.com/photo-1532634922-8fe0b757fb13?w=800",
+        ],
         "note_prefix": "주점 & 페어링 노트",
         "queries": [
             {
@@ -167,7 +188,8 @@ MENU_SOURCES = {
 
 
 def clean_text(raw: str) -> str:
-    no_tags = re.sub(r"<[^>]+>", " ", raw or "")
+    unescaped = html.unescape(raw or "")
+    no_tags = re.sub(r"<[^>]+>", " ", unescaped)
     return " ".join(no_tags.split()).strip()
 
 
@@ -181,6 +203,39 @@ def parse_pub_date(pub_str: str):
         return dt.astimezone(KST)
     except Exception:
         return None
+
+
+def extract_og_image(article_url: str, fallback_url: str) -> str:
+    if not article_url:
+        return fallback_url
+    try:
+        req = urllib.request.Request(
+            article_url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+            },
+        )
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            raw_html = resp.read(120000).decode("utf-8", errors="ignore")
+        match = re.search(
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+            raw_html,
+            re.IGNORECASE,
+        )
+        if not match:
+            match = re.search(
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+                raw_html,
+                re.IGNORECASE,
+            )
+        if match:
+            img_url = html.unescape(match.group(1)).strip()
+            # 구글 뉴스 기본 로고 이미지는 제외하고 실제 기사 이미지일 때만 채택
+            if img_url.startswith("http") and "googleusercontent.com" not in img_url and "gstatic.com" not in img_url:
+                return img_url
+    except Exception:
+        pass
+    return fallback_url
 
 
 def fetch_rss_candidates(q_cfg: dict):
@@ -232,6 +287,9 @@ def build_entry(idx: int, file_stem: str, cand: dict, menu_cfg: dict) -> dict:
     title = cand["title"]
     source = cand["source"]
     note_prefix = menu_cfg["note_prefix"]
+    photos = menu_cfg["photos"]
+    fallback_photo = photos[idx % len(photos)]
+    photo_url = extract_og_image(cand["link"], fallback_photo)
 
     korean_summary = (
         f"최근 7일간 '{cand['cat']}' 채널({source})에서 주목받은 '{title}' 반응 사례입니다. "
@@ -256,7 +314,7 @@ def build_entry(idx: int, file_stem: str, cand: dict, menu_cfg: dict) -> dict:
         "cookTime": "최근 7일",
         "difficulty": "반응 상위",
         "regionOrTag": cand["tag"],
-        "imageUrl": menu_cfg["photo"],
+        "imageUrl": photo_url,
         "summary": korean_summary,
         "ingredients": recipe_or_notes,
         "steps": steps,
