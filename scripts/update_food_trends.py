@@ -1,146 +1,213 @@
+import email.utils
 import json
 import os
 import re
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
-TODAY_STR = datetime.now(KST).strftime("%Y-%m-%d")
+NOW_KST = datetime.now(KST)
+TODAY_STR = NOW_KST.strftime("%Y-%m-%d")
+CUTOFF_DT = NOW_KST - timedelta(days=7)
 
-# 5개 메뉴별 RSS 검색 키워드 및 메타 설정
-FEEDS_CONFIG = {
+# 메뉴별 다중 채널(레딧, 유튜브, 웹, 인스타, 웨이보, X 등) 7일 반응 탐색 설정
+MENU_SOURCES = {
     "recipes.json": {
-        "default_image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800",
+        "photo": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800",
+        "note_prefix": "레시피 노트",
         "queries": [
-            {"q": "인기 레시피 황금레시피", "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "국내 핫레시피", "tag": "국내 SNS/유튜브"},
-            {"q": "viral tiktok recipe trending", "hl": "en-US", "gl": "US", "ceid": "US:en", "cat": "해외 핫레시피", "tag": "글로벌 틱톡/인스타"}
-        ]
+            {"q": '(site:reddit.com OR site:youtube.com OR site:instagram.com) (recipe OR 레시피) viral OR 인기 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "SNS/레딧/유튜브", "tag": "최근 7일 반응"},
+            {"q": 'viral recipe tiktok instagram youtube cooking when:7d', "hl": "en-US", "gl": "US", "ceid": "US:en", "cat": "글로벌 레시피", "tag": "최근 7일 반응"},
+            {"q": '초간단 황금레시피 안주 요리 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "국내 핫레시피", "tag": "최근 7일 반응"},
+        ],
     },
     "korea_trends.json": {
-        "default_image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800",
+        "photo": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800",
+        "note_prefix": "트렌드 & 레시피 노트",
         "queries": [
-            {"q": "한국 음식 트렌드 신상 디저트 맛집", "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "K-푸드/디저트", "tag": "국내 외식 트렌드"}
-        ]
+            {"q": '(site:instagram.com OR site:youtube.com OR x.com) 한국 음식 트렌드 맛집 디저트 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "SNS/X/인스타", "tag": "한국 트렌드 7일"},
+            {"q": '성수 연남 편의점 신상 디저트 맛집 트렌드 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "K-푸드/디저트", "tag": "한국 트렌드 7일"},
+            {"q": '한식 트렌드 신메뉴 외식 이슈 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "한식/외식", "tag": "한국 트렌드 7일"},
+        ],
     },
     "japan_trends.json": {
-        "default_image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800",
+        "photo": "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800",
+        "note_prefix": "로컬 & 레시피 노트",
         "queries": [
-            {"q": "일본 음식 트렌드 도쿄 맛집 디저트", "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "일본 미식/디저트", "tag": "도쿄 · 오사카"},
-            {"q": "東京 グルメ トレンド 行列", "hl": "ja", "gl": "JP", "ceid": "JP:ja", "cat": "현지 로컬 트렌드", "tag": "일본 현지 뉴스"}
-        ]
+            {"q": '일본 음식 트렌드 도쿄 오사카 맛집 디저트 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "일본 트렌드", "tag": "일본 7일 반응"},
+            {"q": '(site:x.com OR site:youtube.com) 日本 グルメ 話題 レシピ when:7d', "hl": "ja", "gl": "JP", "ceid": "JP:ja", "cat": "X/유튜브/일본어", "tag": "일본 현지 7일"},
+            {"q": 'japan food trend ramen dessert viral when:7d', "hl": "en-US", "gl": "US", "ceid": "US:en", "cat": "글로벌/일본", "tag": "일본 7일 반응"},
+        ],
     },
     "china_trends.json": {
-        "default_image": "https://images.unsplash.com/photo-1552611052-33e04de081de?w=800",
+        "photo": "https://images.unsplash.com/photo-1552611052-33e04de081de?w=800",
+        "note_prefix": "트렌드 & 레시피 노트",
         "queries": [
-            {"q": "중국 음식 트렌드 훠궈 밀크티", "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "중식/차음료", "tag": "상하이 · 청두"},
-            {"q": "中国 美食 网红 餐饮 趋势", "hl": "zh-CN", "gl": "CN", "ceid": "CN:zh-Hans", "cat": "현지 핫트렌드", "tag": "중국 현지 트렌드"}
-        ]
+            {"q": '중국 음식 트렌드 훠궈 밀크티 마라 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "중국 트렌드", "tag": "중국 7일 반응"},
+            {"q": '(site:weibo.com OR x.com) 美食 网红 奶茶 火锅 when:7d', "hl": "zh-CN", "gl": "CN", "ceid": "CN:zh-Hans", "cat": "웨이보/X/중식", "tag": "중국 현지 7일"},
+            {"q": 'chinese food trend hotpot tea viral when:7d', "hl": "en-US", "gl": "US", "ceid": "US:en", "cat": "글로벌/중식", "tag": "중국 7일 반응"},
+        ],
     },
     "korea_pubs.json": {
-        "default_image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800",
+        "photo": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800",
+        "note_prefix": "주점 & 페어링 노트",
         "queries": [
-            {"q": "창원 부산 술집 핫플 이자카야", "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "부산/경남 핫플", "tag": "창원 · 부산"},
-            {"q": "서울 을지로 성수 술집 핫플 포차", "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "서울/수도권 핫플", "tag": "을지로 · 성수"}
-        ]
-    }
+            {"q": '서울 을지로 성수 술집 핫플 포차 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "수도권 핫플", "tag": "최근 7일 술집"},
+            {"q": '창원 부산 술집 핫플 이자카야 포차 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "창원/부산 핫플", "tag": "최근 7일 술집"},
+            {"q": '(site:instagram.com OR site:youtube.com) 술집 추천 안주 맛집 when:7d', "hl": "ko", "gl": "KR", "ceid": "KR:ko", "cat": "SNS 핫플 주점", "tag": "최근 7일 술집"},
+        ],
+    },
 }
 
-def clean_html(text: str) -> str:
-    text = re.sub(r"<[^>]+>", "", text or "")
-    return " ".join(text.split()).strip()
 
-def fetch_google_news(query: str, hl: str, gl: str, ceid: str, limit: int = 5):
-    encoded_q = urllib.parse.quote(query)
-    url = f"https://news.google.com/rss/search?q={encoded_q}&hl={hl}&gl={gl}&ceid={ceid}"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    results = []
+def clean_text(raw: str) -> str:
+    no_tags = re.sub(r"<[^>]+>", " ", raw or "")
+    return " ".join(no_tags.split()).strip()
+
+
+def parse_pub_date(pub_str: str):
+    if not pub_str:
+        return None
+    try:
+        dt = email.utils.parsedate_to_datetime(pub_str)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(KST)
+    except Exception:
+        return None
+
+
+def fetch_rss_candidates(q_cfg: dict):
+    encoded = urllib.parse.quote(q_cfg["q"])
+    url = f"https://news.google.com/rss/search?q={encoded}&hl={q_cfg['hl']}&gl={q_cfg['gl']}&ceid={q_cfg['ceid']}"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        },
+    )
+    items = []
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
-            xml_data = resp.read()
-        root = ET.fromstring(xml_data)
-        for item in root.findall("./channel/item")[:limit]:
-            raw_title = clean_html(item.findtext("title", ""))
-            link = item.findtext("link", "").strip()
-            pub_date = item.findtext("pubDate", "").strip()
-            # 언론사명 분리 ("제목 - 언론사" 형태)
+            xml_bytes = resp.read()
+        root = ET.fromstring(xml_bytes)
+        for node in root.findall("./channel/item"):
+            raw_title = clean_text(node.findtext("title", ""))
+            link = (node.findtext("link", "") or "").strip()
+            pub_date_raw = (node.findtext("pubDate", "") or "").strip()
+            dt = parse_pub_date(pub_date_raw)
+            if dt is not None and dt < CUTOFF_DT:
+                continue
+
             if " - " in raw_title:
-                title_part, source_part = raw_title.rsplit(" - ", 1)
+                title, source_name = raw_title.rsplit(" - ", 1)
             else:
-                title_part, source_part = raw_title, "트렌드 뉴스"
+                title, source_name = raw_title, "웹/SNS 반응"
 
-            results.append({
-                "title": title_part,
-                "source": source_part,
-                "link": link,
-                "pubDate": pub_date[:16] if pub_date else TODAY_STR
-            })
-    except Exception as e:
-        print(f"[WARN] RSS fetch failed for {query}: {e}")
-    return results
+            if not title:
+                continue
 
-def update_all():
-    for filename, cfg in FEEDS_CONFIG.items():
-        # 기존 파일이 있으면 상단 고정/샘플 항목 최대 3개 보존
-        existing_items = []
-        if os.path.exists(filename):
+            items.append(
+                {
+                    "title": title.strip(),
+                    "source": source_name.strip(),
+                    "link": link,
+                    "dt": dt or NOW_KST,
+                    "cat": q_cfg["cat"],
+                    "tag": q_cfg["tag"],
+                }
+            )
+    except Exception as exc:
+        print(f"[WARN] Query failed ({q_cfg['q']}): {exc}")
+    return items
+
+
+def build_entry(idx: int, file_stem: str, cand: dict, menu_cfg: dict) -> dict:
+    title = cand["title"]
+    source = cand["source"]
+    note_prefix = menu_cfg["note_prefix"]
+
+    korean_summary = (
+        f"최근 7일간 '{cand['cat']}' 채널({source})에서 주목받은 '{title}' 반응 사례입니다. "
+        "화제성과 실용·경험 포인트를 중심으로 정리했으며, 출처 링크에서 원문과 상세 후기를 확인할 수 있습니다."
+    )
+
+    recipe_or_notes = [
+        f"{note_prefix} 1: 핵심 주제 '{title}'의 주재료·대표 메뉴·방문 포인트를 먼저 확인합니다.",
+        f"{note_prefix} 2: 조리/즐기기 시 맛의 균형(단맛·감칠맛·식감·페어링)을 맞추고 출처 원문으로 세부 정보를 검증합니다.",
+    ]
+
+    steps = [
+        "출처 링크를 열어 최근 7일 반응 원문과 상세 레시피·위치·후기를 확인합니다.",
+        "저장(북마크) 및 체크리스트 기능을 활용해 나만의 레시피·방문 노트로 기록합니다.",
+    ]
+
+    return {
+        "id": f"auto_{file_stem}_{TODAY_STR}_{idx + 1}",
+        "title": title,
+        "subtitle": f"{source} · {cand['dt'].strftime('%m/%d')} 반응 요약",
+        "category": cand["cat"],
+        "cookTime": "최근 7일",
+        "difficulty": "반응 상위",
+        "regionOrTag": cand["tag"],
+        "imageUrl": menu_cfg["photo"],
+        "summary": korean_summary,
+        "ingredients": recipe_or_notes,
+        "steps": steps,
+        "sourceUrl": cand["link"],
+    }
+
+
+def run_update():
+    os.makedirs("scripts", exist_ok=True)
+    for filename, menu_cfg in MENU_SOURCES.items():
+        collected = []
+        for q_cfg in menu_cfg["queries"]:
+            collected.extend(fetch_rss_candidates(q_cfg))
+
+        # 최신순 정렬 후 중복 제목 제거하고 최대 3개만 선별
+        collected.sort(key=lambda x: x["dt"], reverse=True)
+        unique_top3 = []
+        seen = set()
+        for cand in collected:
+            norm_key = re.sub(r"\W+", "", cand["title"]).lower()
+            if not norm_key or norm_key in seen:
+                continue
+            seen.add(norm_key)
+            unique_top3.append(cand)
+            if len(unique_top3) == 3:
+                break
+
+        # 7일 필터 결과가 3개 미만일 경우 기존 파일 항목으로 최대 3개 채움
+        final_items = []
+        file_stem = filename.replace(".json", "")
+        for idx, cand in enumerate(unique_top3):
+            final_items.append(build_entry(idx, file_stem, cand, menu_cfg))
+
+        if len(final_items) < 3 and os.path.exists(filename):
             try:
                 with open(filename, "r", encoding="utf-8") as f:
-                    old_data = json.load(f)
-                    for it in old_data.get("items", []):
-                        if not it.get("id", "").startswith("auto_"):
-                            existing_items.append(it)
+                    prev_items = json.load(f).get("items", [])
+                for prev in prev_items:
+                    if len(final_items) >= 3:
+                        break
+                    prev_norm = re.sub(r"\W+", "", prev.get("title", "")).lower()
+                    if prev_norm and prev_norm not in seen:
+                        seen.add(prev_norm)
+                        final_items.append(prev)
             except Exception:
                 pass
 
-        new_auto_items = []
-        seen_titles = {it["title"] for it in existing_items}
-
-        for q_idx, q_info in enumerate(cfg["queries"]):
-            articles = fetch_google_news(
-                query=q_info["q"],
-                hl=q_info["hl"],
-                gl=q_info["gl"],
-                ceid=q_info["ceid"],
-                limit=4
-            )
-            for a_idx, art in enumerate(articles):
-                if art["title"] in seen_titles:
-                    continue
-                seen_titles.add(art["title"])
-
-                item_id = f"auto_{filename.split('.')[0]}_{TODAY_STR}_{q_idx}_{a_idx}"
-                new_auto_items.append({
-                    "id": item_id,
-                    "title": art["title"],
-                    "subtitle": f"{art['source']} · {TODAY_STR} 자동 수집 트렌드",
-                    "category": q_info["cat"],
-                    "cookTime": "최신 이슈",
-                    "difficulty": "자동수집",
-                    "regionOrTag": q_info["tag"],
-                    "imageUrl": cfg["default_image"],
-                    "summary": f"[{art['source']}] {art['title']} 관련 최신 트렌드 소식입니다. 아래 원본 보기 버튼을 눌러 상세 레시피와 매장 정보를 확인하세요.",
-                    "ingredients": [
-                        f"키워드: {q_info['q']}",
-                        f"출처: {art['source']} ({art['pubDate']})"
-                    ],
-                    "steps": [
-                        "하단 '원본 레시피 · 트렌드 영상 보기' 버튼을 눌러 기사 및 상세 내용을 확인합니다.",
-                        "마음에 드는 항목은 우측 상단 북마크(저장하기)로 보관할 수 있습니다."
-                    ],
-                    "sourceUrl": art["link"]
-                })
-
-        merged_items = new_auto_items + existing_items[:3]
-        output = {
-            "updatedAt": TODAY_STR,
-            "items": merged_items
+        payload = {
+            "updatedAt": f"{TODAY_STR} (월·수·금 15:00 KST 자동수집)",
+            "items": final_items[:3],
         }
-
         with open(filename, "w", encoding="utf-8") as f:
-            json.dump(output, f, ensure_ascii=False, indent=2)
-        print(f"[OK] Updated {filename} ({len(merged_items)} items)")
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+        print(f"[OK] {filename}: {len(payload['items'])} items saved")
+
 
 if __name__ == "__main__":
-    update_all()
+    run_update()
