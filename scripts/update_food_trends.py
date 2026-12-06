@@ -1,19 +1,27 @@
 import html
 import json
+import os
 import re
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from typing import Dict, List, Optional
 
 KST = timezone(timedelta(hours=9))
 NOW_KST = datetime.now(KST)
 TODAY_STR = NOW_KST.strftime("%Y-%m-%d")
 
-USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) FoodTrendBroBot/3.0"
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
 
 
 def http_get_json(url: str, timeout: int = 15):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json, text/plain, */*",
+        },
+    )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8", errors="ignore"))
 
@@ -25,7 +33,7 @@ def translate_to_ko(text: str) -> str:
     if len(re.findall(r"[가-힣]", clean)) >= 3:
         return clean
     try:
-        q = urllib.parse.quote(clean[:1200])
+        q = urllib.parse.quote(clean[:1000])
         url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ko&dt=t&q={q}"
         data = http_get_json(url, timeout=10)
         translated = "".join(seg[0] for seg in data[0] if seg and seg[0])
@@ -34,7 +42,7 @@ def translate_to_ko(text: str) -> str:
         return clean
 
 
-def fetch_mealdb_detail(meal_id: str, region_tag: str, prefix: str) -> dict | None:
+def fetch_mealdb_detail(meal_id: str, region_tag: str, prefix: str) -> Optional[Dict]:
     try:
         url = f"https://www.themealdb.com/api/json/v1/1/lookup.php?i={meal_id}"
         data = http_get_json(url)
@@ -94,8 +102,7 @@ def fetch_mealdb_detail(meal_id: str, region_tag: str, prefix: str) -> dict | No
         return None
 
 
-def fetch_area_recipes(area_name: str, region_tag: str, prefix: str, limit: int = 4) -> list:
-    """TheMealDB 국가별(Korean, Japanese, Chinese 등) 실제 레시피 목록 수집."""
+def fetch_area_recipes(area_name: str, region_tag: str, prefix: str, limit: int = 5) -> List[Dict]:
     items = []
     try:
         url = f"https://www.themealdb.com/api/json/v1/1/filter.php?a={urllib.parse.quote(area_name)}"
@@ -120,8 +127,7 @@ def fetch_area_recipes(area_name: str, region_tag: str, prefix: str, limit: int 
     return items
 
 
-def fetch_global_hot_recipes(limit: int = 6) -> list:
-    """여러 국가의 대표 레시피를 섞어 핫레시피 피드 구성."""
+def fetch_global_hot_recipes(limit: int = 6) -> List[Dict]:
     areas = [
         ("Korean", "한국 핫레시피"),
         ("Japanese", "일본 핫레시피"),
@@ -139,7 +145,7 @@ def fetch_global_hot_recipes(limit: int = 6) -> list:
     return results[:limit]
 
 
-def extract_reddit_image(post_data: dict) -> str:
+def extract_reddit_image(post_data: Dict) -> str:
     preview = post_data.get("preview") or {}
     images = preview.get("images") or []
     if images:
@@ -165,46 +171,9 @@ def extract_reddit_image(post_data: dict) -> str:
     return ""
 
 
-def fetch_reddit_hot_spots(subreddits: list, prefix: str, default_cat: str, region_tag: str, limit: int = 4) -> list:
-    """실제 음식·핫플 주점 사진과 본문 레시피/후기가 포함된 커뮤니티 피드 수집."""
+def fetch_reddit_hot_spots(subreddits: List[str], prefix: str, default_cat: str, region_tag: str, limit: int = 4) -> List[Dict]:
     collected = []
     seen = set()
 
     for sub in subreddits:
         if len(collected) >= limit:
-            break
-        try:
-            url = f"https://www.reddit.com/r/{sub}/hot.json?limit=25"
-            data = http_get_json(url)
-            children = (data.get("data") or {}).get("children") or []
-            for ch in children:
-                if len(collected) >= limit:
-                    break
-                p = ch.get("data") or {}
-                if p.get("stickied") or p.get("over_18"):
-                    continue
-                pid = p.get("id")
-                if not pid or pid in seen:
-                    continue
-
-                img_url = extract_reddit_image(p)
-                if not img_url:
-                    continue
-
-                raw_title = (p.get("title") or "").strip()
-                selftext = (p.get("selftext") or "").strip()
-                permalink = f"https://www.reddit.com{p.get('permalink', '')}"
-                score = p.get("score", 0)
-                flair = (p.get("link_flair_text") or default_cat).strip()
-
-                seen.add(pid)
-                ko_title = translate_to_ko(raw_title)
-                ko_flair = translate_to_ko(flair) or default_cat
-
-                if selftext:
-                    ko_body = translate_to_ko(selftext[:1000])
-                    lines = [ln.strip() for ln in ko_body.splitlines() if ln.strip()]
-                    summary = lines[0] if lines else ko_title
-                    notes = lines[1:6] if len(lines) > 1 else [f"메뉴/핫플 포인트: {ko_title}"]
-                else:
-                    summary = f"현재 r/{sub}에서 추천 {score}개를 받은 인기
