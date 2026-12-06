@@ -1,81 +1,65 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-06 (월·수·금 15:00 KST 자동수집)",
   "items": [
     {
-      "id": "rec_01",
-      "title": "스매시드 버거 타코 (Smashed Burger Tacos)",
-      "subtitle": "해외 SNS 1억 뷰 돌파 · 바삭한 또띠아와 육즙 패티의 조합",
-      "category": "해외 핫레시피",
-      "cookTime": "15분",
-      "difficulty": "쉬움",
-      "regionOrTag": "미국/글로벌 틱톡",
+      "id": "auto_recipes_2026-12-06_1",
+      "title": "오늘뭐먹지? (@omuk.official)",
+      "subtitle": "Instagram · 12/06 반응 요약",
+      "category": "SNS/레딧/유튜브",
+      "cookTime": "최근 7일",
+      "difficulty": "반응 상위",
+      "regionOrTag": "최근 7일 반응",
       "imageUrl": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800",
-      "summary": "또띠아 위에 다진 소고기를 얇게 펴서 팬에 강불로 압착해 구운 뒤, 체다치즈와 특제 빅맥 스타일 소스를 얹어 접어 먹는 초간단 고자극 레시피입니다.",
+      "summary": "최근 7일간 'SNS/레딧/유튜브' 채널(Instagram)에서 주목받은 '오늘뭐먹지? (@omuk.official)' 반응 사례입니다. 화제성과 실용·경험 포인트를 중심으로 정리했으며, 출처 링크에서 원문과 상세 후기를 확인할 수 있습니다.",
       "ingredients": [
-        "소고기 다짐육 200g",
-        "밀 또띠아 (소형) 4장",
-        "체다 슬라이스 치즈 4장",
-        "양상추 채 1줌",
-        "다진 피클 2큰술",
-        "마요네즈 3큰술 + 케첩 1큰술 + 홀그레인 머스타드 0.5큰술"
+        "레시피 노트 1: 핵심 주제 '오늘뭐먹지? (@omuk.official)'의 주재료·대표 메뉴·방문 포인트를 먼저 확인합니다.",
+        "레시피 노트 2: 조리/즐기기 시 맛의 균형(단맛·감칠맛·식감·페어링)을 맞추고 출처 원문으로 세부 정보를 검증합니다."
       ],
       "steps": [
-        "또띠아 한 면에 소고기 다짐육을 최대한 얇게 펴 바르고 소금·후추로 간합니다.",
-        "달군 팬에 고기 면이 아래로 가게 올리고 뒤집개로 강하게 눌러 2분간 바삭하게 굽습니다.",
-        "뒤집어서 치즈를 올리고 뚜껑을 덮어 30초간 치즈를 녹입니다.",
-        "채 썬 양상추와 특제 소스를 듬뿍 올린 뒤 반으로 접어 서빙합니다."
+        "출처 링크를 열어 최근 7일 반응 원문과 상세 레시피·위치·후기를 확인합니다.",
+        "저장(북마크) 및 체크리스트 기능을 활용해 나만의 레시피·방문 노트로 기록합니다."
       ],
-      "sourceUrl": "https://www.youtube.com/results?search_query=smashed+burger+tacos"
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE13dDd2Mi1JR0ZUaWZFYnJSOWxJY3k4aTFGamJCd1ZNNEF0OHJaQkNKYWZYQld4QWtUdHpyajBGZEhPWURJaEFVTjBlcWRVZEI2WHc?oc=5"
     },
     {
-      "id": "rec_02",
-      "title": "명란 버터 들기름 카펠리니",
-      "subtitle": "국내 홈파티·혼술 인기 1위 · 불 없이 10분 완성 냉파스타",
-      "category": "국내 핫레시피",
-      "cookTime": "12분",
-      "difficulty": "매우 쉬움",
-      "regionOrTag": "국내 인스타/유튜브",
-      "imageUrl": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800",
-      "summary": "얇은 카펠리니 면에 저염 백명란, 고소한 생들기름, 쯔유를 비벼 김가루와 쪽파를 듬뿍 올린 감칠맛 폭발 안주 겸 식사 메뉴입니다.",
+      "id": "auto_recipes_2026-12-06_2",
+      "title": "딸기 머랭롤 한 번에 성공하기(+꿀팁) | 딸기 듬뿍 머랭롤 만들기 🍓",
+      "subtitle": "YouTube · 12/06 반응 요약",
+      "category": "SNS/레딧/유튜브",
+      "cookTime": "최근 7일",
+      "difficulty": "반응 상위",
+      "regionOrTag": "최근 7일 반응",
+      "imageUrl": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800",
+      "summary": "최근 7일간 'SNS/레딧/유튜브' 채널(YouTube)에서 주목받은 '딸기 머랭롤 한 번에 성공하기(+꿀팁) | 딸기 듬뿍 머랭롤 만들기 🍓' 반응 사례입니다. 화제성과 실용·경험 포인트를 중심으로 정리했으며, 출처 링크에서 원문과 상세 후기를 확인할 수 있습니다.",
       "ingredients": [
-        "카펠리니 면 100g",
-        "저염 명란젓 1.5줄",
-        "생들기름 2큰술",
-        "쯔유(또는 참치액) 1큰술",
-        "조미김 가루 한 줌",
-        "송송 썬 쪽파, 통깨, 와사비 약간"
+        "레시피 노트 1: 핵심 주제 '딸기 머랭롤 한 번에 성공하기(+꿀팁) | 딸기 듬뿍 머랭롤 만들기 🍓'의 주재료·대표 메뉴·방문 포인트를 먼저 확인합니다.",
+        "레시피 노트 2: 조리/즐기기 시 맛의 균형(단맛·감칠맛·식감·페어링)을 맞추고 출처 원문으로 세부 정보를 검증합니다."
       ],
       "steps": [
-        "끓는 물에 소금을 넣고 카펠리니 면을 3분간 삶아 찬물에 헹군 뒤 물기를 꽉 짭니다.",
-        "볼에 껍질 벗긴 명란, 들기름, 쯔유를 넣고 면과 함께 골고루 버무립니다.",
-        "그릇에 담고 김가루, 쪽파, 통깨를 올린 뒤 취향에 따라 와사비를 곁들입니다."
+        "출처 링크를 열어 최근 7일 반응 원문과 상세 레시피·위치·후기를 확인합니다.",
+        "저장(북마크) 및 체크리스트 기능을 활용해 나만의 레시피·방문 노트로 기록합니다."
       ],
-      "sourceUrl": "https://www.youtube.com/results?search_query=%EB%AA%85%EB%9E%80+%EB%93%A4%EA%B8%B0%EB%A6%84+%ED%8C%8C%EC%8A%A4%ED%83%80"
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAxdDJoUFF6Wnp2dExJTDduYjdlRkF1OHg1bWhnbDJ3OE9lX3Z0b1cwVEc4UlhScmcyUW5GOWpfREdpY3oxUmxCMFdIRHcwblp3eGowZy13?oc=5"
     },
     {
-      "id": "rec_03",
-      "title": "마늘 고추기름 수육 보쌈 (원팬 25분)",
-      "subtitle": "물 없이 촉촉하게 쪄내는 술안주 끝판왕",
-      "category": "국내 핫레시피",
-      "cookTime": "25분",
-      "difficulty": "보통",
-      "regionOrTag": "국내 술안주 트렌드",
-      "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?w=800",
-      "summary": "대파와 양파 수분만으로 삼겹살을 부드럽게 익힌 뒤, 다진 마늘과 고춧가루에 끓인 기름을 끼얹어 풍미를 극대화한 수육입니다.",
+      "id": "auto_recipes_2026-12-06_3",
+      "title": "Viral Korean chocolate mochi mukbang🍫Would you wait in line for this? #dessert #koreandessert #mochi #korea",
+      "subtitle": "Instagram · 12/06 반응 요약",
+      "category": "SNS/레딧/유튜브",
+      "cookTime": "최근 7일",
+      "difficulty": "반응 상위",
+      "regionOrTag": "최근 7일 반응",
+      "imageUrl": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800",
+      "summary": "최근 7일간 'SNS/레딧/유튜브' 채널(Instagram)에서 주목받은 'Viral Korean chocolate mochi mukbang🍫Would you wait in line for this? #dessert #koreandessert #mochi #korea' 반응 사례입니다. 화제성과 실용·경험 포인트를 중심으로 정리했으며, 출처 링크에서 원문과 상세 후기를 확인할 수 있습니다.",
       "ingredients": [
-        "수육용 통삼겹살 600g",
-        "대파 2대, 양파 1개",
-        "다진 마늘 3큰술",
-        "고춧가루 2큰술, 간장 2큰술, 식초 1큰술, 설탕 1큰술",
-        "식용유 4큰술"
+        "레시피 노트 1: 핵심 주제 'Viral Korean chocolate mochi mukbang🍫Would you wait in line for this? #dessert #koreandessert #mochi #korea'의 주재료·대표 메뉴·방문 포인트를 먼저 확인합니다.",
+        "레시피 노트 2: 조리/즐기기 시 맛의 균형(단맛·감칠맛·식감·페어링)을 맞추고 출처 원문으로 세부 정보를 검증합니다."
       ],
       "steps": [
-        "냄비 바닥에 큼직하게 썬 양파와 대파를 깔고 칼집 낸 삼겹살을 올립니다.",
-        "맛술 반 컵만 넣고 뚜껑을 닫아 중약불에서 25분간 쪄냅니다.",
-        "볼에 다진 마늘, 고춧가루, 간장, 식초, 설탕을 섞고 뜨겁게 달군 식용유를 부어 마늘 고추기름 소스를 만듭니다.",
-        "먹기 좋게 썬 수육 위에 소스를 듬뿍 얹어 냅니다."
+        "출처 링크를 열어 최근 7일 반응 원문과 상세 레시피·위치·후기를 확인합니다.",
+        "저장(북마크) 및 체크리스트 기능을 활용해 나만의 레시피·방문 노트로 기록합니다."
       ],
-      "sourceUrl": "https://www.youtube.com/results?search_query=%EB%A7%88%EB%8A%98+%EA%B3%A0%EC%B6%94%EA%B8%B0%EB%A6%84+%EC%88%98%EC%9C%A1"
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA1RUhieDhEeUVJSEszUFV5UnRYcVJVMHhxNEJrNEppTDlWTzNYNmNOYjdjZ2dRYnZ0MUpTcUpieGYtTlYxR1FBc3k3MnZJNDFwbGh6R2R3?oc=5"
     }
   ]
 }
