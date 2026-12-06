@@ -1,6 +1,5 @@
 import html
 import json
-import os
 import re
 import urllib.parse
 import urllib.request
@@ -120,60 +119,3 @@ def fetch_area_recipes(area_name: str, region_tag: str, prefix: str, limit: int 
             if not mid:
                 continue
             detail = fetch_mealdb_detail(mid, region_tag, prefix)
-            if detail:
-                items.append(detail)
-    except Exception as exc:
-        print(f"[WARN] Area recipe failed ({area_name}): {exc}")
-    return items
-
-
-def fetch_global_hot_recipes(limit: int = 6) -> List[Dict]:
-    areas = [
-        ("Korean", "한국 핫레시피"),
-        ("Japanese", "일본 핫레시피"),
-        ("Chinese", "중국 핫레시피"),
-        ("Italian", "이탈리아 핫레시피"),
-        ("American", "아메리칸 핫레시피"),
-        ("Thai", "태국 핫레시피"),
-    ]
-    results = []
-    for area, tag in areas:
-        if len(results) >= limit:
-            break
-        picked = fetch_area_recipes(area, tag, f"hot_{area.lower()}", limit=1)
-        results.extend(picked)
-    return results[:limit]
-
-
-def extract_reddit_image(post_data: Dict) -> str:
-    preview = post_data.get("preview") or {}
-    images = preview.get("images") or []
-    if images:
-        resolutions = images[0].get("resolutions") or []
-        if resolutions:
-            best = resolutions[-1].get("url", "")
-            if best:
-                return html.unescape(best)
-        src = (images[0].get("source") or {}).get("url", "")
-        if src:
-            return html.unescape(src)
-
-    media_meta = post_data.get("media_metadata") or {}
-    for _, meta in media_meta.items():
-        s = meta.get("s") or {}
-        u = s.get("u") or s.get("gif") or ""
-        if u:
-            return html.unescape(u)
-
-    dest = (post_data.get("url_overridden_by_dest") or "").strip()
-    if any(dest.lower().endswith(ext) for ext in [".jpg", ".jpeg", ".png", ".webp"]):
-        return dest
-    return ""
-
-
-def fetch_reddit_hot_spots(subreddits: List[str], prefix: str, default_cat: str, region_tag: str, limit: int = 4) -> List[Dict]:
-    collected = []
-    seen = set()
-
-    for sub in subreddits:
-        if len(collected) >= limit:
