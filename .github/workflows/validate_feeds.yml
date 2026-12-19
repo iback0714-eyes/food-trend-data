@@ -1,0 +1,35 @@
+name: Validate Feeds
+
+# 피클이 main에 푸시할 때마다 자동 실행. 실패하면 GitHub가 저장소 주인에게 메일로 알린다.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.json"
+      - "scripts/validate_feeds.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (이전 커밋과 비교하려고 2개 커밋 가져옴)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate JSON feeds
+        run: |
+          if git rev-parse HEAD~1 >/dev/null 2>&1; then
+            python scripts/validate_feeds.py --base HEAD~1
+          else
+            python scripts/validate_feeds.py
+          fi
